@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Malayalam typing class </title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f6f7fb;--card:#fff;--text:#1d2433;--muted:#667085;--line:#dfe3ec;--accent:#2563eb;--ok:#15803d;--bad:#dc2626;--okbg:#dcfce7;--badbg:#fee2e2;--key:#eef1f7;--tgt:#fde68a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#12151c;--card:#1b202b;--text:#e8ecf4;--muted:#9aa4b8;--line:#2d3546;--accent:#60a5fa;--ok:#4ade80;--bad:#f87171;--okbg:#14351f;--badbg:#431a1a;--key:#262d3b;--tgt:#92400e}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#12151c;--card:#1b202b;--text:#e8ecf4;--muted:#9aa4b8;--line:#2d3546;--accent:#60a5fa;--ok:#4ade80;--bad:#f87171;--okbg:#14351f;--badbg:#431a1a;--key:#262d3b;--tgt:#92400e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans Malayalam",system-ui,sans-serif}
+header{padding:14px 20px;border-bottom:1px solid var(--line);background:var(--card);display:flex;justify-content:space-between;align-items:center;gap:10px}
+h1{font-size:19px;margin:0}
+header small{color:var(--muted);font-size:12px}
+.wrap{display:grid;grid-template-columns:250px 1fr;gap:16px;padding:16px;max-width:1100px;margin:auto}
+@media (max-width:760px){.wrap{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+#list{display:flex;flex-direction:column;gap:6px}
+.les{display:flex;justify-content:space-between;align-items:center;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:8px;padding:9px 11px;font:inherit;font-size:14px;cursor:pointer}
+.les.on{border-color:var(--accent);outline:2px solid var(--accent)}
+.les:disabled{opacity:.45;cursor:not-allowed}
+.stars{color:#f59e0b;font-size:13px;white-space:nowrap}
+.stats{display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.stat{flex:1;min-width:90px;background:var(--bg);border-radius:8px;padding:8px 10px}
+.stat b{display:block;font-size:20px}
+.stat span{font-size:12px;color:var(--muted)}
+#text{font-size:30px;line-height:2;white-space:pre-wrap;word-break:break-word;padding:14px;border:1px solid var(--line);border-radius:10px;min-height:120px}
+.c{color:var(--ok);background:var(--okbg)}
+.w{color:var(--bad);background:var(--badbg)}
+.caret{display:inline-block;width:0;border-left:3px solid var(--accent);height:1.2em;vertical-align:middle;animation:b 1s steps(1) infinite}
+@keyframes b{50%{opacity:0}}
+.hint{color:var(--muted);font-size:13px;margin:10px 0}
+#kbbox{margin-top:8px;overflow-x:auto;text-align:center}
+#kbwrap{position:relative;display:inline-block;width:760px;padding-bottom:100px;text-align:left}
+#kb{display:flex;flex-direction:column;gap:5px;align-items:center}
+#hands{position:absolute;left:0;top:0;pointer-events:none;color:var(--text)}
+.row{display:flex;gap:5px}
+.k{width:46px;height:46px;border-radius:7px;background:var(--key);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:17px;line-height:1.1;flex:none}
+.k i{font-style:normal;font-size:11px;color:var(--muted)}
+.k.t{background:var(--tgt);border-color:var(--accent)}
+.k.wide{font-size:12px;color:var(--muted)}
+.k{position:relative}
+.k .q{position:absolute;top:2px;left:5px;font-size:10px;color:var(--muted);font-family:system-ui,sans-serif}
+.k.space{width:260px}
+button.p{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:9px 16px;font:inherit;cursor:pointer}
+button.g{background:transparent;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:9px 16px;font:inherit;cursor:pointer}
+#res{display:none;margin-top:12px;text-align:center}
+#res h2{margin:4px 0}
+.big{font-size:34px;color:#f59e0b}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>മലയാളം ടൈപ്പിംഗ് പഠനം</h1><small>Malayalam typing tutor · InScript layout</small></div>
+  <button class="g" id="theme">☀/☾</button>
+</header>
+<div class="wrap">
+  <aside class="card"><div id="list"></div></aside>
+  <main class="card">
+    <div class="stats">
+      <div class="stat"><b id="wpm">0</b><span>WPM (approx.)</span></div>
+      <div class="stat"><b id="acc">100%</b><span>Accuracy</span></div>
+      <div class="stat"><b id="prog">0%</b><span>Progress</span></div>
+    </div>
+    <div id="title" style="font-weight:600;margin-bottom:4px"></div>
+    <div id="text"></div>
+    <div class="hint">Just start typing on a physical keyboard — no Malayalam keyboard setup needed. Hold <b>Shift</b> when the key shows a Shift letter. Backspace fixes mistakes.</div>
+    <div id="res" class="card">
+      <div class="big" id="rs"></div><h2 id="rt"></h2><p id="rd" class="hint"></p>
+      <button class="g" id="retry">Retry</button> <button class="p" id="next">Next lesson →</button>
+    </div>
+    <div id="fhint" class="hint" style="font-weight:600"></div>
+    <div id="kbbox"><div id="kbwrap"><div id="kb"></div><svg id="hands"></svg></div></div>
+  </main>
+</div>
+<script>
+// InScript Malayalam layout: physical key code -> [normal, shift]
+const L={KeyQ:["ൗ","ഔ"],KeyW:["ൈ","ഐ"],KeyE:["ാ","ആ"],KeyR:["ീ","ഈ"],KeyT:["ൂ","ഊ"],KeyY:["ബ","ഭ"],KeyU:["ഹ","ങ"],KeyI:["ഗ","ഘ"],KeyO:["ദ","ധ"],KeyP:["ജ","ഝ"],BracketLeft:["ഡ","ഢ"],BracketRight:["","ഞ"],
+KeyA:["ോ","ഓ"],KeyS:["േ","ഏ"],KeyD:["്","അ"],KeyF:["ി","ഇ"],KeyG:["ു","ഉ"],KeyH:["പ","ഫ"],KeyJ:["ര","റ"],KeyK:["ക","ഖ"],KeyL:["ത","ഥ"],Semicolon:["ച","ഛ"],Quote:["ട","ഠ"],
+KeyZ:["െ","എ"],KeyX:["ം","ഃ"],KeyC:["മ","ണ"],KeyV:["ന","ഩ"],KeyB:["വ","ഴ"],KeyN:["ല","ള"],KeyM:["സ","ശ"],Comma:[",","ഷ"],Period:[".",""],Slash:["യ","?"]};
+const ROWS=[["KeyQ","KeyW","KeyE","KeyR","KeyT","KeyY","KeyU","KeyI","KeyO","KeyP","BracketLeft","BracketRight"],["KeyA","KeyS","KeyD","KeyF","KeyG","KeyH","KeyJ","KeyK","KeyL","Semicolon","Quote"],["KeyZ","KeyX","KeyC","KeyV","KeyB","KeyN","KeyM","Comma","Period","Slash"]];
+const rev={" ":{code:"Space",shift:false}};
+for(const [code,[n,s]] of Object.entries(L)){if(n&&!rev[n])rev[n]={code,shift:false};if(s&&!rev[s])rev[s]={code,shift:true};}
+
+const LESSONS=[
+["1 · Home row (consonants)","കര പത ചട കത രപ ടച കപ തര ചക പട കര തച"],
+["2 · Vowel signs (home row)","കി കു കേ കോ രി രു രേ രോ തി തു തേ തോ പി പു പേ പോ"],
+["3 · Top row letters","ബ ഹ ഗ ദ ജ ഡ ബഗ ദജ ഹഡ ഗദ ജഹ ഡബ"],
+["4 · Top row vowel signs","കാ കീ കൂ കൈ ബാ ഗീ ദൂ ജൈ ഹാ ഡീ ഗാ ദീ"],
+["5 · Bottom row","മ ന വ ല സ യ മന വല സയ നമ ലവ യസ"],
+["6 · ം and െ","മരം ഗാനം ജലം കെ തെ വെ നെ സെ പെ"],
+["7 · Shift: vowels","അ ആ ഇ ഈ ഉ ഊ എ ഏ ഐ ഓ ഔ അആ ഇഈ ഉഊ"],
+["8 · Shift: consonants","ഖ ഥ ഫ ഛ ഠ ഭ ഘ ധ ഝ ഢ ണ ള ഴ റ ശ ഷ ങ ഞ"],
+["9 · Conjuncts (്)","അമ്മ കല്ല പക്ക തത്ത ചക്രം സത്യം"],
+["10 · Words","മലയാളം കേരളം വീട് പഴം ചായ നദി ദിവസം പഠനം"],
+["11 · Sentence","നമസ്കാരം ഇത് എന്റെ വീട് ആണ്"]
+];
+LESSONS.forEach(l=>l[1]=[...l[1]].filter(c=>rev[c]).join(""));
+
+let prog={stars:[]};try{prog=JSON.parse(localStorage.getItem("mlprog"))||prog}catch(e){}
+const save=()=>{try{localStorage.setItem("mlprog",JSON.stringify(prog))}catch(e){}};
+const $=id=>document.getElementById(id);
+let cur=0,idx=0,st=[],total=0,errs=0,t0=0,done=false,text="";
+
+function buildKbOld(){
+  const kb=$("kb");kb.innerHTML="";
+  ROWS.forEach((r,i)=>{const d=document.createElement("div");d.className="row";
+    if(i==2){d.insertAdjacentHTML("beforeend",'<div class="k wide" data-s="1">Shift</div>')}
+    r.forEach(c=>{const k=document.createElement("div");k.className="k";k.dataset.c=c;
+      k.innerHTML=(L[c][0]||"&nbsp;")+"<i>"+(L[c][1]||"")+"</i>";d.appendChild(k)});
+    if(i==2){d.insertAdjacentHTML("beforeend",'<div class="k wide" data-s="1">Shift</div>')}
+    kb.appendChild(d)});
+  kb.insertAdjacentHTML("beforeend",'<div class="row"><div class="k space" data-c="Space">Space</div></div>');
+}
+function hiliteOld(){
+  const need=rev[text[idx]];
+  document.querySelectorAll(".k").forEach(k=>k.classList.remove("t"));
+  if(!need||done)return;
+  const k=document.querySelector('.k[data-c="'+need.code+'"]');if(k)k.classList.add("t");
+  if(need.shift)document.querySelectorAll('.k[data-s]').forEach(k=>k.classList.add("t"));
+}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function render(){
+  const cs=[...text];let h="",run="",cls=null;
+  const flush=()=>{if(run)h+=cls?'<span class="'+cls+'">'+esc(run)+"</span>":esc(run);run=""};
+  cs.forEach((ch,i)=>{
+    if(i==idx&&!done){flush();h+='<span class="caret"></span>';cls=null}
+    const c=i<idx?(st[i]?"c":"w"):null;
+    if(c!==cls){flush();cls=c}
+    run+=ch});
+  flush();$("text").innerHTML=h;
+  $("prog").textContent=Math.round(idx/cs.length*100)+"%";
+  $("acc").textContent=(total?Math.round((total-errs)/total*100):100)+"%";
+  hilite();
+}
+function wpm(){if(!t0)return 0;const m=(Date.now()-t0)/60000;return m>0?Math.round((st.filter(Boolean).length/5)/m):0}
+function renderList(){
+  const el=$("list");el.innerHTML="";
+  LESSONS.forEach((l,i)=>{const b=document.createElement("button");
+    const open=i==0||(prog.stars[i-1]||0)>0;
+    b.className="les"+(i==cur?" on":"");b.disabled=!open;
+    b.innerHTML="<span>"+l[0]+"</span><span class='stars'>"+(open?"★".repeat(prog.stars[i]||0)||"":"🔒")+"</span>";
+    b.onclick=()=>start(i);el.appendChild(b)});
+}
+function start(i){
+  cur=i;text=LESSONS[i][1];idx=0;st=[];total=0;errs=0;t0=0;done=false;
+  $("title").textContent=LESSONS[i][0];$("res").style.display="none";$("wpm").textContent="0";
+  renderList();render();
+}
+function finish(){
+  done=true;const a=Math.round((total-errs)/total*100),w=wpm();
+  const s=a>=95?3:a>=90?2:a>=80?1:0;
+  if(s>(prog.stars[cur]||0)){prog.stars[cur]=s;save()}
+  $("rs").textContent=s?"★".repeat(s)+"☆".repeat(3-s):"☆☆☆";
+  $("rt").textContent=s?"Well done!":"Try again — aim for 80%+ accuracy";
+  $("rd").textContent=w+" WPM · "+a+"% accuracy";
+  $("next").style.display=(s&&cur<LESSONS.length-1)?"":"none";
+  $("res").style.display="block";$("wpm").textContent=w;renderList();render();
+}
+window.addEventListener("keydown",e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey||done)return;
+  if(e.code==="Backspace"){e.preventDefault();if(idx>0){idx--;st.pop();render()}return}
+  let ch;
+  if(e.code==="Space")ch=" ";else{const m=L[e.code];if(!m)return;ch=e.shiftKey?m[1]:m[0]}
+  if(!ch)return;e.preventDefault();
+  if(!t0)t0=Date.now();
+  const ok=ch===text[idx];total++;if(!ok)errs++;st[idx]=ok;idx++;
+  $("wpm").textContent=wpm();
+  if(idx>=[...text].length)finish();else render();
+});
+setInterval(()=>{if(t0&&!done)$("wpm").textContent=wpm()},1000);
+$("retry").onclick=()=>start(cur);
+$("next").onclick=()=>start(cur+1);
+$("theme").onclick=()=>{const d=document.documentElement;const dark=d.dataset.theme?d.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;d.dataset.theme=dark?"light":"dark"};
+const NUMC="Backquote Digit1 Digit2 Digit3 Digit4 Digit5 Digit6 Digit7 Digit8 Digit9 Digit0 Minus Equal".split(" ");
+const ASC={Backquote:"`",Minus:"-",Equal:"=",BracketLeft:"[",BracketRight:"]",Backslash:"\\",Semicolon:";",Quote:"'",Comma:",",Period:".",Slash:"/"};
+const kLabel=c=>c.startsWith("Key")?c[3]:c.startsWith("Digit")?c[5]:(ASC[c]||"");
+const FNAME={L5:"left pinky",L4:"left ring finger",L3:"left middle finger",L2:"left index finger",R2:"right index finger",R3:"right middle finger",R4:"right ring finger",R5:"right pinky",T:"thumb"};
+const FCOL={L5:"#ef4444",L4:"#f59e0b",L3:"#10b981",L2:"#3b82f6",R2:"#3b82f6",R3:"#10b981",R4:"#f59e0b",R5:"#ef4444",T:"#64748b"};
+const FG={};
+[["L5","Backquote Digit1 KeyQ KeyA KeyZ"],["L4","Digit2 KeyW KeyS KeyX"],["L3","Digit3 KeyE KeyD KeyC"],["L2","Digit4 Digit5 KeyR KeyT KeyF KeyG KeyV KeyB"],["R2","Digit6 Digit7 KeyY KeyU KeyH KeyJ KeyN KeyM"],["R3","Digit8 KeyI KeyK Comma"],["R4","Digit9 KeyO KeyL Period"],["R5","Digit0 Minus Equal BracketLeft BracketRight Backslash KeyP Semicolon Quote Slash"],["T","Space"]].forEach(([f,s])=>s.split(" ").forEach(c=>FG[c]=f));
+function buildKb(){
+  const kb=$("kb");kb.innerHTML="";
+  const rows=[
+    [...NUMC.map(c=>({c})),{t:"⌫",w:97}],
+    [{t:"Tab",w:72},...ROWS[0].map(c=>({c})),{c:"Backslash",w:71}],
+    [{t:"Caps",w:90},...ROWS[1].map(c=>({c})),{t:"Enter",w:104}],
+    [{t:"Shift",w:122,s:"L"},...ROWS[2].map(c=>({c})),{t:"Shift",w:123,s:"R"}],
+    [{c:"Space",t:"Space",w:300}]];
+  rows.forEach(r=>{const d=document.createElement("div");d.className="row";
+    r.forEach(o=>{const k=document.createElement("div");k.className="k";if(o.w)k.style.width=o.w+"px";
+      if(o.s)k.dataset.s=o.s;
+      if(o.c){k.dataset.c=o.c;const f=FG[o.c];if(f)k.style.borderBottom="4px solid "+FCOL[f];
+        const m=L[o.c];
+        if(m)k.innerHTML='<span class="q">'+kLabel(o.c)+'</span>'+(m[0]||"&nbsp;")+"<i>"+(m[1]||"")+"</i>";
+        else{k.textContent=o.t||kLabel(o.c);if(o.t)k.classList.add("wide")}}
+      else{k.textContent=o.t;k.classList.add("wide")}
+      d.appendChild(k)});kb.appendChild(d)});
+}
+function hilite(){
+  document.querySelectorAll(".k").forEach(k=>k.classList.remove("t"));
+  const need=done?null:rev[text[idx]];
+  let act=null,sh=null;
+  if(need){const k=document.querySelector('.k[data-c="'+need.code+'"]');if(k)k.classList.add("t");
+    act=FG[need.code];
+    if(need.shift){sh=act&&act[0]==="L"?"R":"L";const s=document.querySelector('.k[data-s="'+sh+'"]');if(s)s.classList.add("t")}}
+  $("fhint").textContent=need?"Use your "+FNAME[act]+(need.shift?" and hold Shift with your "+(sh==="R"?"right":"left")+" pinky":""):"";
+  drawHands(need&&need.code,act,sh);
+}
+function drawHands(code,act,sh){
+  const w=$("kbwrap"),svg=$("hands"),wr=w.getBoundingClientRect(),W=Math.round(wr.width),H=Math.round(wr.height);
+  svg.setAttribute("viewBox","0 0 "+W+" "+H);svg.setAttribute("width",W);svg.setAttribute("height",H);
+  const C=e=>{if(!e)return null;const r=e.getBoundingClientRect();return{x:r.left-wr.left+r.width/2,y:r.top-wr.top+r.height/2}};
+  const P=c=>C(document.querySelector('.k[data-c="'+c+'"]'));
+  const home={L5:"KeyA",L4:"KeyS",L3:"KeyD",L2:"KeyF",R2:"KeyJ",R3:"KeyK",R4:"KeyL",R5:"Semicolon"};
+  const sp=P("Space");if(!sp||!P("KeyA"))return;
+  const rest={};for(const f in home)rest[f]=P(home[f]);
+  const lc=(rest.L5.x+rest.L2.x)/2,rc=(rest.R2.x+rest.R5.x)/2;
+  const fs=[];
+  for(const f in rest){const c=f[0]==="L"?lc:rc;fs.push({f,col:f,ax:rest[f].x+(c-rest[f].x)*.3,tip:rest[f]})}
+  fs.push({f:"T",col:"T",ax:sp.x+60,tip:{x:sp.x+50,y:sp.y}});
+  fs.push({f:"TL",col:"T",ax:sp.x-60,tip:{x:sp.x-50,y:sp.y}});
+  const tgt=code?P(code):null,sTip=sh?C(document.querySelector('.k[data-s="'+sh+'"]')):null;
+  const onf=o=>(o.f===act)||(sh&&o.f===sh+"5");
+  let s='<ellipse cx="'+lc+'" cy="'+(H-10)+'" rx="100" ry="45" fill="currentColor" opacity=".08"/><ellipse cx="'+rc+'" cy="'+(H-10)+'" rx="100" ry="45" fill="currentColor" opacity=".08"/>';
+  const ln=(o,tip,on)=>'<line x1="'+o.ax+'" y1="'+(H+10)+'" x2="'+tip.x+'" y2="'+tip.y+'" stroke="'+FCOL[o.col]+'" stroke-width="30" stroke-linecap="round" opacity="'+(on?.85:.3)+'"/>'+(on?'<circle cx="'+tip.x+'" cy="'+tip.y+'" r="22" fill="none" stroke="'+FCOL[o.col]+'" stroke-width="3"/>':'');
+  fs.filter(o=>!onf(o)).forEach(o=>s+=ln(o,o.tip,false));
+  fs.filter(onf).forEach(o=>{const t=(sh&&o.f===sh+"5"&&o.f!==act)?sTip:(o.f==="T"?o.tip:(tgt||o.tip));s+=ln(o,t||o.tip,true)});
+  svg.innerHTML=s;
+}
+buildKb();start(0);
+</script>
+</body>
+</html>
