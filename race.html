@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Malayalam Typing Race Game – Type Fast, Drive Fast</title>
+<link rel="canonical" href="https://sreeragk-cyber.github.io/Malayalam-Typing/race.html">
+<meta name="description" content="Race against other cars by typing Malayalam words. The faster you type with the InScript layout, the faster your car goes.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+Malayalam:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fafbff;--surface:#fff;--text:#0f172a;--muted:#5b6478;--line:#e4e8f2;--brand:#4f46e5;--brand2:#7c3aed;--ok:#15803d;--okbg:#dcfce7;--glow:rgba(79,70,229,.16)}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0b0e17;--surface:#141926;--text:#eef1f8;--muted:#9aa4bd;--line:#252c3f;--brand:#818cf8;--brand2:#a78bfa;--ok:#4ade80;--okbg:#14351f;--glow:rgba(129,140,248,.2)}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,"Noto Sans Malayalam",system-ui,sans-serif;padding-top:env(safe-area-inset-top,0px)}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 22px;border-bottom:1px solid var(--line);background:var(--surface);flex-wrap:wrap;gap:10px}
+header b{font-size:18px}header a{color:var(--muted);text-decoration:none;margin-left:16px;font-size:14px}header a:hover{color:var(--text)}
+main{max-width:1000px;margin:auto;padding:18px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 14px;min-width:96px}
+.stat b{display:block;font-size:22px}.stat span{font-size:12px;color:var(--muted)}
+select,button{font:inherit;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);padding:9px 14px;cursor:pointer}
+button.p{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;border:0;font-weight:600}
+.cv{width:100%;border-radius:16px;border:3px solid var(--line);display:block;background:#1f2937;transition:border-color .1s}
+.cv.bad{border-color:#ef4444}
+#hint{margin:12px 0 6px;color:var(--muted);font-size:14px;min-height:20px}
+#text{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;font-size:30px;line-height:1.9;font-family:"Noto Sans Malayalam";word-break:break-word}
+.c{color:var(--ok);background:var(--okbg)}
+.caret{display:inline-block;width:3px;height:1.2em;vertical-align:middle;background:var(--brand);animation:b 1s steps(1) infinite}
+@keyframes b{50%{opacity:0}}
+#res{display:none;margin-top:14px;text-align:center;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 20px 50px var(--glow)}
+#res h2{margin:0 0 6px;font-size:30px}
+.note{color:var(--muted);font-size:13px;margin-top:14px}
+</style>
+</head>
+<body>
+<header><b>🏎️ Malayalam Typing Race</b><nav><a href="index.html">Home</a><a href="learn.html">Lessons</a></nav></header>
+<main>
+  <div class="bar">
+    <div class="stat"><b id="wpm">0</b><span>WPM now</span></div>
+    <div class="stat"><b id="acc">100%</b><span>Accuracy</span></div>
+    <div class="stat"><b id="pr">0%</b><span>Progress</span></div>
+    <div class="stat"><b id="best">0</b><span>Best WPM</span></div>
+    <select id="lv" aria-label="Difficulty"><option value="easy">Easy rivals</option><option value="med" selected>Medium rivals</option><option value="hard">Hard rivals</option></select>
+    <button class="p" id="go">Start race (Enter)</button>
+  </div>
+  <canvas id="cv" class="cv" width="960" height="300"></canvas>
+  <div id="hint">Press Start, wait for GO, then type the Malayalam text. Correct keys move your car.</div>
+  <div id="text"></div>
+  <div id="res"><h2 id="rt"></h2><p id="rd"></p><button class="p" id="again">Race again</button> <button onclick="location.href='learn.html'">Back to lessons</button></div>
+  <p class="note">Uses the InScript layout. Wrong keys slow your car, and you must type the correct letter to continue. New to the layout? Try the lessons first.</p>
+</main>
+<script>
+// InScript map: physical key -> [normal, shift]
+const L={KeyQ:["ൗ","ഔ"],KeyW:["ൈ","ഐ"],KeyE:["ാ","ആ"],KeyR:["ീ","ഈ"],KeyT:["ൂ","ഊ"],KeyY:["ബ","ഭ"],KeyU:["ഹ","ങ"],KeyI:["ഗ","ഘ"],KeyO:["ദ","ധ"],KeyP:["ജ","ഝ"],BracketLeft:["ഡ","ഢ"],BracketRight:["","ഞ"],KeyA:["ോ","ഓ"],KeyS:["േ","ഏ"],KeyD:["്","അ"],KeyF:["ി","ഇ"],KeyG:["ു","ഉ"],KeyH:["പ","ഫ"],KeyJ:["ര","റ"],KeyK:["ക","ഖ"],KeyL:["ത","ഥ"],Semicolon:["ച","ഛ"],Quote:["ട","ഠ"],KeyZ:["െ","എ"],KeyX:["ം","ഃ"],KeyC:["മ","ണ"],KeyV:["ന","ഩ"],KeyB:["വ","ഴ"],KeyN:["ല","ള"],KeyM:["സ","ശ"],Comma:[",","ഷ"],Period:[".",""],Slash:["യ","?"]};
+const rev={" ":{code:"Space",shift:false}};
+for(const [code,[n,s]] of Object.entries(L)){if(n&&!rev[n])rev[n]={code,shift:false};if(s&&!rev[s])rev[s]={code,shift:true}}
+const LBL={Semicolon:";",Quote:"'",Comma:",",Period:".",Slash:"/",BracketLeft:"[",BracketRight:"]",Space:"Space"};
+const keyName=c=>LBL[c]||c.replace("Key","");
+const POOL="കട പട കരി പടി ചതി പാത കാട് ചാടി ജാതി ഗീത ബാക്കി മരം മല വല നദി ജലം നാട് സമയം വായന കവിത മനസ് ചായ അരി ആന ഇല എലി ആട് ഇടം ആകാരം പഴം ഭാഷ ഓണം ഫലം ധനം റോഡ് ആകാശം കേരളം മലയാളം അമ്മ കല്ല ചക്ക തത്ത ഉപ്പ് ഈച്ച സത്യം ചക്രം വെള്ളം പുസ്തകം".split(" ").filter(w=>[...w].every(c=>rev[c]));
+const LEVEL={easy:[6,8,10],med:[12,16,20],hard:[22,28,34]};
+const BOTS=[["Arun","#ef4444"],["Meera","#f59e0b"],["Joseph","#10b981"]];
+const $=id=>document.getElementById(id),cv=$("cv"),ctx=cv.getContext("2d"),W=960,H=300;
+let S="idle",text="",len=0,idx=0,errs=0,total=0,t0=0,cd0=0,keys=[],bots=[],fin=[],pv=0,spd=0,scroll=0,last=0,wpmNow=0;
+let best=0;try{best=+localStorage.getItem("mlbest")||0}catch(e){}
+$("best").textContent=best;
+
+function newRace(){
+  const w=[];for(let i=0;i<14;i++)w.push(POOL[Math.floor(Math.random()*POOL.length)]);
+  text=w.join(" ");len=text.length;idx=0;errs=0;total=0;keys=[];fin=[];pv=0;spd=0;wpmNow=0;
+  const sp=LEVEL[$("lv").value];
+  bots=BOTS.map((b,i)=>({n:b[0],c:b[1],p:0,w:sp[i]*(0.9+Math.random()*0.2),i}));
+  S="count";cd0=performance.now();$("res").style.display="none";$("go").blur();
+  $("hint").textContent="Get ready…";renderText();
+}
+function renderText(){
+  $("text").innerHTML='<span class="c">'+text.slice(0,idx)+'</span>'+(S==="race"?'<span class="caret"></span>':"")+text.slice(idx);
+  const n=rev[text[idx]];
+  if(S==="race"&&n)$("hint").textContent="Next key: "+(n.shift?"Shift + ":"")+keyName(n.code);
+}
+function endRace(now){
+  S="done";const mins=(now-t0)/60000,wpm=Math.round((len/5)/mins),acc=total?Math.round((total-errs)/total*100):100,place=fin.length+1;
+  const ord=["","1st","2nd","3rd","4th"][place];
+  $("rt").textContent=place===1?"🏆 You won! 1st place":"Finished "+ord;
+  $("rd").textContent=wpm+" WPM · "+acc+"% accuracy";
+  if(wpm>best){best=wpm;$("best").textContent=best;try{localStorage.setItem("mlbest",best)}catch(e){}$("rd").textContent+=" · New best!"}
+  $("res").style.display="block";$("hint").textContent="Press Enter to race again.";renderText();
+}
+addEventListener("keydown",e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.code==="Enter"&&(S==="idle"||S==="done")){e.preventDefault();newRace();return}
+  if(S!=="race")return;
+  let ch;if(e.code==="Space")ch=" ";else{const m=L[e.code];if(!m)return;ch=e.shiftKey?m[1]:m[0]}
+  if(!ch)return;e.preventDefault();
+  const now=performance.now();total++;
+  if(ch===text[idx]){idx++;keys.push(now);renderText();if(idx>=len)endRace(now)}
+  else{errs++;spd*=0.55;cv.classList.add("bad");setTimeout(()=>cv.classList.remove("bad"),140)}
+});
+$("go").onclick=newRace;$("again").onclick=newRace;
+
+function car(x,y,c,flame){
+  if(flame>0){ctx.fillStyle="#fb923c";ctx.beginPath();ctx.moveTo(x,y+14);ctx.lineTo(x-flame,y+20);ctx.lineTo(x,y+26);ctx.fill();ctx.fillStyle="#fde047";ctx.beginPath();ctx.moveTo(x,y+17);ctx.lineTo(x-flame*.55,y+20);ctx.lineTo(x,y+23);ctx.fill()}
+  ctx.fillStyle=c;ctx.beginPath();ctx.roundRect(x,y+8,72,20,6);ctx.fill();
+  ctx.fillStyle="rgba(255,255,255,.85)";ctx.beginPath();ctx.roundRect(x+20,y,32,13,5);ctx.fill();
+  ctx.fillStyle="#fde047";ctx.fillRect(x+68,y+14,5,5);
+  ctx.fillStyle="#111827";[16,56].forEach(o=>{ctx.beginPath();ctx.arc(x+o,y+29,7,0,7);ctx.fill()});
+}
+function draw(now){
+  const dt=Math.min(.05,(now-last)/1000||.016);last=now;
+  if(S==="count"){const n=3-Math.floor((now-cd0)/1000);if(n<=0){S="race";t0=now;$("hint").textContent="GO! Type now!";renderText()}}
+  if(S==="race"){
+    bots.forEach(b=>{if(b.done)return;b.p+=b.w*5/60*dt*(0.85+0.3*Math.sin(now/700+b.i*2));if(b.p>=len){b.p=len;b.done=now;fin.push(b)}});
+    keys=keys.filter(k=>now-k<4000);wpmNow=keys.length*3;
+  }
+  const target=S==="race"?wpmNow*13:(S==="done"?60:0);spd+=(target-spd)*Math.min(1,dt*3);scroll+=spd*dt;
+  pv+=((idx/len||0)-pv)*Math.min(1,dt*9);
+  // scene
+  ctx.fillStyle="#166534";ctx.fillRect(0,0,W,H);
+  ctx.fillStyle="#374151";ctx.fillRect(0,28,W,244);
+  ctx.strokeStyle="rgba(255,255,255,.55)";ctx.lineWidth=3;ctx.setLineDash([26,22]);ctx.lineDashOffset=scroll%48;
+  for(let i=1;i<4;i++){ctx.beginPath();ctx.moveTo(0,28+i*61);ctx.lineTo(W,28+i*61);ctx.stroke()}
+  ctx.setLineDash([]);
+  const sx=40,fx=W-70,run=fx-sx-72;
+  for(let r=0;r<12;r++){ctx.fillStyle=r%2?"#fff":"#111";ctx.fillRect(fx,28+r*20.3,10,20.3);ctx.fillStyle=r%2?"#111":"#fff";ctx.fillRect(fx+10,28+r*20.3,10,20.3)}
+  ctx.font="12px Inter,sans-serif";
+  bots.forEach((b,i)=>{const y=34+i*61;car(sx+run*(b.p/len),y,b.c,0);ctx.fillStyle="#fff";ctx.fillText(b.n,sx+run*(b.p/len),y-2)});
+  const py=34+3*61;car(sx+run*pv,py,"#6366f1",Math.min(40,spd/9));ctx.fillStyle="#fff";ctx.fillText("You",sx+run*pv,py-2);
+  if(S==="count"){const n=3-Math.floor((now-cd0)/1000);ctx.fillStyle="rgba(0,0,0,.45)";ctx.fillRect(0,0,W,H);ctx.fillStyle="#fff";ctx.font="bold 96px Inter,sans-serif";ctx.textAlign="center";ctx.fillText(n>0?n:"GO",W/2,H/2+32);ctx.textAlign="left"}
+  if(S==="idle"){ctx.fillStyle="rgba(0,0,0,.45)";ctx.fillRect(0,0,W,H);ctx.fillStyle="#fff";ctx.font="bold 34px Inter,sans-serif";ctx.textAlign="center";ctx.fillText("Press Start or Enter to race",W/2,H/2+10);ctx.textAlign="left"}
+  $("wpm").textContent=S==="race"?wpmNow:(S==="done"?$("wpm").textContent:0);
+  $("pr").textContent=Math.round((idx/len||0)*100)+"%";
+  $("acc").textContent=(total?Math.round((total-errs)/total*100):100)+"%";
+  requestAnimationFrame(draw);
+}
+if(!ctx.roundRect)ctx.roundRect=function(x,y,w,h){this.rect(x,y,w,h)};
+text="കേരളം മലയാളം";len=text.length;renderText();
+requestAnimationFrame(draw);
+</script>
+</body>
+</html>
