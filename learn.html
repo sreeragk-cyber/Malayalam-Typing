@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>മലയാളം ടൈപ്പിംഗ് പഠനം</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f6f7fb;--card:#fff;--text:#1d2433;--muted:#667085;--line:#dfe3ec;--accent:#2563eb;--ok:#15803d;--bad:#dc2626;--okbg:#dcfce7;--badbg:#fee2e2;--key:#eef1f7;--tgt:#fde68a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#12151c;--card:#1b202b;--text:#e8ecf4;--muted:#9aa4b8;--line:#2d3546;--accent:#60a5fa;--ok:#4ade80;--bad:#f87171;--okbg:#14351f;--badbg:#431a1a;--key:#262d3b;--tgt:#92400e}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#12151c;--card:#1b202b;--text:#e8ecf4;--muted:#9aa4b8;--line:#2d3546;--accent:#60a5fa;--ok:#4ade80;--bad:#f87171;--okbg:#14351f;--badbg:#431a1a;--key:#262d3b;--tgt:#92400e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans Malayalam",system-ui,sans-serif}
+header{padding:14px 20px;border-bottom:1px solid var(--line);background:var(--card);display:flex;justify-content:space-between;align-items:center;gap:10px}
+h1{font-size:19px;margin:0}
+header small{color:var(--muted);font-size:12px}
+.wrap{display:grid;grid-template-columns:250px 1fr;gap:16px;padding:16px;max-width:1100px;margin:auto}
+@media (max-width:760px){.wrap{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+#list{display:flex;flex-direction:column;gap:6px}
+.les{display:flex;justify-content:space-between;align-items:center;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:8px;padding:9px 11px;font:inherit;font-size:14px;cursor:pointer}
+.les.on{border-color:var(--accent);outline:2px solid var(--accent)}
+.les:disabled{opacity:.45;cursor:not-allowed}
+.stars{color:#f59e0b;font-size:13px;white-space:nowrap}
+.stats{display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.stat{flex:1;min-width:90px;background:var(--bg);border-radius:8px;padding:8px 10px}
+.stat b{display:block;font-size:20px}
+.stat span{font-size:12px;color:var(--muted)}
+#text{font-size:30px;line-height:2;white-space:pre-wrap;word-break:break-word;padding:14px;border:1px solid var(--line);border-radius:10px;min-height:120px}
+.c{color:var(--ok);background:var(--okbg)}
+.w{color:var(--bad);background:var(--badbg)}
+.caret{display:inline-block;width:0;border-left:3px solid var(--accent);height:1.2em;vertical-align:middle;animation:b 1s steps(1) infinite}
+@keyframes b{50%{opacity:0}}
+.hint{color:var(--muted);font-size:13px;margin:10px 0}
+#kbbox{margin-top:8px;overflow-x:auto;text-align:center}
+#kbwrap{position:relative;display:inline-block;width:760px;padding-bottom:100px;text-align:left}
+#kb{display:flex;flex-direction:column;gap:5px;align-items:center}
+#hands{position:absolute;left:0;top:0;pointer-events:none;color:var(--text)}
+.row{display:flex;gap:5px}
+.k{width:46px;height:46px;border-radius:7px;background:var(--key);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:17px;line-height:1.1;flex:none}
+.k i{font-style:normal;font-size:11px;color:var(--muted)}
+.k.t{background:var(--tgt);border-color:var(--accent)}
+.k.wide{font-size:12px;color:var(--muted)}
+.k{position:relative}
+.k .q{position:absolute;top:2px;left:5px;font-size:10px;color:var(--muted);font-family:system-ui,sans-serif}
+.k.space{width:260px}
+button.p{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:9px 16px;font:inherit;cursor:pointer}
+button.g{background:transparent;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:9px 16px;font:inherit;cursor:pointer}
+#res{display:none;margin-top:12px;text-align:center}
+#res h2{margin:4px 0}
+.big{font-size:34px;color:#f59e0b;animation:pop .5s}
+@keyframes pop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
+#res{animation:pop .4s}
+h1{background:linear-gradient(90deg,var(--accent),#ec4899,var(--accent));background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 6s linear infinite}
+@keyframes sh{to{background-position:200% 0}}
+.k.hit{animation:hit .15s}
+.k.bad{animation:shake .25s;background:var(--badbg)}
+@keyframes hit{50%{transform:scale(.86);background:var(--accent);color:#fff}}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+#barw{height:8px;background:var(--bg);border-radius:6px;overflow:hidden;margin-bottom:12px}
+#bar{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .2s}
+.fl{position:fixed;bottom:-80px;color:var(--accent);opacity:.08;pointer-events:none;animation:rise linear infinite;z-index:0}
+@keyframes rise{to{transform:translateY(-115vh) rotate(25deg)}}
+.wrap,header{position:relative;z-index:1}
+#cf{position:fixed;inset:0;pointer-events:none;z-index:70}
+</style>
+</head>
+<body>
+<header>
+  <div><h1><a href="index.html" title="Back to home" style="color:inherit;text-decoration:none">മലയാളം ടൈപ്പിംഗ് പഠനം</a></h1><small>Malayalam typing tutor · InScript layout</small></div>
+  <div style="display:flex;gap:8px;align-items:center"><a href="race.html" style="text-decoration:none;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:9px 16px;font:inherit">🏎️ Race</a><button class="g" id="theme">☀/☾</button></div>
+</header>
+<div class="wrap">
+  <aside class="card"><div id="list"></div></aside>
+  <main class="card">
+    <div class="stats">
+      <div class="stat"><b id="wpm">0</b><span>WPM (approx.)</span></div>
+      <div class="stat"><b id="acc">100%</b><span>Accuracy</span></div>
+      <div class="stat"><b id="prog">0%</b><span>Progress</span></div>
+    </div>
+    <div id="barw"><div id="bar"></div></div>
+    <div id="title" style="font-weight:600;margin-bottom:4px"></div>
+    <div id="text"></div>
+    <div class="hint">Just start typing on a physical keyboard — no Malayalam keyboard setup needed. Hold <b>Shift</b> when the key shows a Shift letter. Backspace fixes mistakes.</div>
+    <div id="res" class="card">
+      <div class="big" id="rs"></div><h2 id="rt"></h2><p id="rd" class="hint"></p>
+      <button class="g" id="retry">Retry</button> <button class="p" id="next">Next lesson →</button>
+    </div>
+    <div id="fhint" class="hint" style="font-weight:600"></div>
+    <div id="kbbox"><div id="kbwrap"><div id="kb"></div><svg id="hands"></svg></div></div>
+  </main>
+<canvas id="cf"></canvas>
+</div>
+<script>
+// InScript Malayalam layout: physical key code -> [normal, shift]
+const L={KeyQ:["ൗ","ഔ"],KeyW:["ൈ","ഐ"],KeyE:["ാ","ആ"],KeyR:["ീ","ഈ"],KeyT:["ൂ","ഊ"],KeyY:["ബ","ഭ"],KeyU:["ഹ","ങ"],KeyI:["ഗ","ഘ"],KeyO:["ദ","ധ"],KeyP:["ജ","ഝ"],BracketLeft:["ഡ","ഢ"],BracketRight:["","ഞ"],
+KeyA:["ോ","ഓ"],KeyS:["േ","ഏ"],KeyD:["്","അ"],KeyF:["ി","ഇ"],KeyG:["ു","ഉ"],KeyH:["പ","ഫ"],KeyJ:["ര","റ"],KeyK:["ക","ഖ"],KeyL:["ത","ഥ"],Semicolon:["ച","ഛ"],Quote:["ട","ഠ"],
+KeyZ:["െ","എ"],KeyX:["ം","ഃ"],KeyC:["മ","ണ"],KeyV:["ന","ഩ"],KeyB:["വ","ഴ"],KeyN:["ല","ള"],KeyM:["സ","ശ"],Comma:[",","ഷ"],Period:[".",""],Slash:["യ","?"]};
+const ROWS=[["KeyQ","KeyW","KeyE","KeyR","KeyT","KeyY","KeyU","KeyI","KeyO","KeyP","BracketLeft","BracketRight"],["KeyA","KeyS","KeyD","KeyF","KeyG","KeyH","KeyJ","KeyK","KeyL","Semicolon","Quote"],["KeyZ","KeyX","KeyC","KeyV","KeyB","KeyN","KeyM","Comma","Period","Slash"]];
+const rev={" ":{code:"Space",shift:false}};
+for(const [code,[n,s]] of Object.entries(L)){if(n&&!rev[n])rev[n]={code,shift:false};if(s&&!rev[s])rev[s]={code,shift:true};}
+
+const NAMES=["New keys","Practice","Words","Challenge"];
+const RAW=[
+["1 · Home row: ക ര",["ക ക ക ക ര ര ര ര ക ര ക ര","കര രക കര രക കരക രകര","കര കര കര കര കര കര"]],
+["2 · Home row: പ ത",["പ പ പ പ ത ത ത ത പ ത പ ത","പത തപ പത തപ കപ രത","പത കര തര പത കര തര","കരപത രതപക തകരപ പതകര"]],
+["3 · Home row: ച ട",["ച ച ച ച ട ട ട ട ച ട ച ട","ചട ടച ചര ടക പച തട","കട പട കര പത കട പട","ചടപത ടചകര കടപട തചരട"]],
+["4 · Signs: ി ു",["കി കി കി കി കു കു കു കു കി കു","കി കു രി രു പി പു തി തു","കടി പടി കരി തരി പതി ചതി","പടി കടി ചതി തരി കരി പതി കടി പടി"]],
+["5 · Signs: േ ോ ്",["കേ കേ കേ കോ കോ കോ രേ രോ","കേ കോ ചേ ചോ പേ പോ തേ തോ","പോര കേട് ചേര തേര്","പോര കേട് ചേര തേര് കോപ"]],
+["6 · Top row letters",["ബ ബ ഹ ഹ ഗ ഗ ദ ദ ജ ജ ഡ ഡ","ബഹ ഗദ ജഡ ദജ ഹഗ ഡബ","ഗതി ഹരി ജപ ബഹു ഗദ","ഗതി ഹരി ജപ ബഹു ഗദ ജഡ"]],
+["7 · Signs: ാ ീ ൂ ൈ ൗ",["കാ കീ കൂ കൈ കൗ പാ പീ പൂ പൈ പൗ","കാ കീ ജാ ജീ ഗാ ഗീ ബാ ബീ","പാത കാട് ചാടി തീ പൂ","പാത കാട് ചാടി ജാതി ഗീത ബാക്കി"]],
+["8 · Bottom row",["മ മ ന ന വ വ ല ല സ സ യ യ","മന വല സയ ലവ നമ യസ","മരം മല വല നദി ജലം നാട്","സമയം വായന കവിത മനസ് ചായ"]],
+["9 · Shift: vowels",["അ അ ആ ആ ഇ ഇ ഈ ഈ ഉ ഉ ഊ ഊ","എ ഏ ഐ ഓ ഔ അആ ഇഈ ഉഊ","അരി ആന ഇല എലി ആട് ഇടം","അരി ആന ഇല എലി ആട് ഇടം ആകാരം"]],
+["10 · Shift: consonants",["ഖ ഥ ഫ ഛ ഠ ഭ ഘ ധ ഝ ഢ","ണ ള ഴ റ ശ ഷ ങ ഞ ണള ഴറ ശഷ","പഴം ഭാഷ ഓണം ഫലം ധനം റോഡ്","ആകാശം കേരളം മലയാളം പഴം ഭാഷ ഓണം"]],
+["11 · Conjuncts (്)",["ക്ക ക്ക ക്ക ത്ത ത്ത ത്ത ല്ല ല്ല മ്മ മ്മ","ക്ക ച്ച പ്പ ത്ത മ്മ ല്ല ട്ട സ്ത","അമ്മ കല്ല ചക്ക തത്ത ഉപ്പ് ഈച്ച","സത്യം ചക്രം വെള്ളം പുസ്തകം അമ്മ ചക്ക"]],
+["12 · Sentences",["ഇത് എന്റെ വീട് ആണ്","മലയാളം എന്റെ ഭാഷ","കേരളം എന്റെ നാട്","ഇത് നല്ല ദിവസം ആണ്"],["Sentence 1","Sentence 2","Sentence 3","Sentence 4"]],
+["13 · Paragraphs",["കേരളം എന്റെ നാട് ആണ്. ഇവിടെ നല്ല മഴ ഉണ്ട്. പുഴ, മല, നദി, കാട് എല്ലാം ഇവിടെ ഉണ്ട്. ഓണം ഞങ്ങളുടെ ഉത്സവം ആണ്.","ടൈപ്പിംഗ് പഠിക്കുക എളുപ്പം ആണ്. ദിവസവും കുറച്ച് സമയം പരിശീലിക്കുക. വേഗം കൂടും, തെറ്റ് കുറയും.","ഇന്ന് നല്ല ദിവസം ആണ്. ഞങ്ങളുടെ കോളേജ് മനോഹരം ആണ്. അവിടെ ധാരാളം പുസ്തകം ഉണ്ട്. എല്ലാവരും നന്നായി പഠിക്കുന്നു."],["Paragraph 1","Paragraph 2","Paragraph 3"]],
+["14 \u00b7 Typing test (1 min)",[""],["Typing test"],60]
+];
+const LESSONS=RAW.map(([t,tx,nm,tm])=>({t,timed:tm,tasks:tx.map((x,i)=>[(nm||NAMES)[i]||"Task "+(i+1),[...x].filter(c=>rev[c]).join("")])}));
+
+const CREATOR=new URLSearchParams(location.search).get("creator")==="1";
+let user=null,uname="";
+const pk=()=>"mlprog"+(user?":"+user:"");
+let prog={stars:[]};try{prog=JSON.parse(localStorage.getItem(pk()))||prog}catch(e){}
+const save=()=>{try{localStorage.setItem(pk(),JSON.stringify(prog))}catch(e){}};
+const $=id=>document.getElementById(id);
+let cur=0,idx=0,st=[],total=0,errs=0,t0=0,done=false,text="";
+
+function buildKbOld(){
+  const kb=$("kb");kb.innerHTML="";
+  ROWS.forEach((r,i)=>{const d=document.createElement("div");d.className="row";
+    if(i==2){d.insertAdjacentHTML("beforeend",'<div class="k wide" data-s="1">Shift</div>')}
+    r.forEach(c=>{const k=document.createElement("div");k.className="k";k.dataset.c=c;
+      k.innerHTML=(L[c][0]||"&nbsp;")+"<i>"+(L[c][1]||"")+"</i>";d.appendChild(k)});
+    if(i==2){d.insertAdjacentHTML("beforeend",'<div class="k wide" data-s="1">Shift</div>')}
+    kb.appendChild(d)});
+  kb.insertAdjacentHTML("beforeend",'<div class="row"><div class="k space" data-c="Space">Space</div></div>');
+}
+function hiliteOld(){
+  const need=rev[text[idx]];
+  document.querySelectorAll(".k").forEach(k=>k.classList.remove("t"));
+  if(!need||done)return;
+  const k=document.querySelector('.k[data-c="'+need.code+'"]');if(k)k.classList.add("t");
+  if(need.shift)document.querySelectorAll('.k[data-s]').forEach(k=>k.classList.add("t"));
+}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function render(){
+  const cs=[...text];let h="",run="",cls=null;
+  const flush=()=>{if(run)h+=cls?'<span class="'+cls+'">'+esc(run)+"</span>":esc(run);run=""};
+  cs.forEach((ch,i)=>{
+    if(i==idx&&!done){flush();h+='<span class="caret"></span>';cls=null}
+    const c=i<idx?(st[i]?"c":"w"):null;
+    if(c!==cls){flush();cls=c}
+    run+=ch});
+  flush();$("text").innerHTML=h;
+  $("prog").textContent=Math.round(idx/cs.length*100)+"%";$("bar").style.width=Math.round(idx/cs.length*100)+"%";
+  $("acc").textContent=(total?Math.round((total-errs)/total*100):100)+"%";
+  hilite();
+}
+function wpm(){if(!t0)return 0;const m=(Date.now()-t0)/60000;return m>0?Math.round((st.filter(Boolean).length/5)/m):0}
+function renderList(){
+  const el=$("list");el.innerHTML="";
+  LESSONS.forEach((l,i)=>{const b=document.createElement("button");
+    const open=CREATOR||i==0||(prog.stars[i-1]||0)>0;
+    b.className="les"+(i==cur?" on":"");b.disabled=!open;
+    b.innerHTML="<span>"+l.t+"</span><span class='stars'>"+(open?"★".repeat(prog.stars[i]||0)||"":"🔒")+"</span>";
+    b.onclick=()=>start(i);el.appendChild(b)});
+}
+function genTest(){
+  const p=[...new Set(LESSONS.slice(4,11).flatMap(l=>l.tasks.slice(2).flatMap(t=>t[1].split(" "))))].filter(w=>[...w].length>1);
+  const o=[];for(let i=0;i<60;i++)o.push(p[Math.floor(Math.random()*p.length)]);return o.join(" ");
+}
+let ti=0,LT=0,LE=0;
+function creatorBar(){
+  if(!CREATOR)return;
+  if(!$("cbar"))$("title").insertAdjacentHTML("beforebegin",'<div id="cbar" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px;padding:8px 10px;border:1px dashed var(--accent);border-radius:10px;font-size:13px"><b>Creator mode</b><button class="g" id="cprev">\u25c0 Prev</button><button class="g" id="cskip">Skip \u25b6</button><button class="g" id="cdone">Auto-complete task</button></div>');
+  const n=LESSONS[cur].tasks.length;
+  $("cprev").onclick=function(){this.blur();if(ti>0)start(cur,ti-1);else if(cur>0)start(cur-1,LESSONS[cur-1].tasks.length-1)};
+  $("cskip").onclick=function(){this.blur();if(ti<n-1)start(cur,ti+1);else if(cur<LESSONS.length-1)start(cur+1)};
+  $("cdone").onclick=function(){this.blur();if(done)return;const L2=[...text].length;st=Array(L2).fill(true);idx=L2;total=L2;errs=0;t0=Date.now()-L2*600;finish()};
+}
+
+function renderDots(){
+  if(!$("tdots"))$("title").insertAdjacentHTML("afterend",'<div id="tdots" style="display:flex;gap:6px;margin:6px 0 10px"></div>');
+  $("tdots").innerHTML=LESSONS[cur].tasks.map((x,i)=>'<span title="'+x[0]+'" style="flex:1;height:6px;border-radius:4px;background:'+(i<ti?"var(--ok)":i==ti?"var(--accent)":"var(--line)")+'"></span>').join("");
+}
+function timerLabel(){if(LESSONS[cur].timed)$("tdots").innerHTML='<b id="tleft" style="font-size:15px">\u23f1 '+LESSONS[cur].timed+'s (starts when you type)</b>'}
+function start(i,t){
+  t=t||0;cur=i;ti=t;if(!t){LT=0;LE=0}
+  const les=LESSONS[i];text=les.timed?genTest():les.tasks[t][1];idx=0;st=[];total=0;errs=0;t0=0;done=false;
+  $("title").textContent=les.t+" \u2014 "+les.tasks[t][0]+" ("+(t+1)+"/"+les.tasks.length+")";
+  $("res").style.display="none";$("wpm").textContent="0";
+  renderList();renderDots();timerLabel();render();creatorBar();
+}
+function finishTimed(){
+  const l=LESSONS[cur],el=Math.max(1,Math.min(l.timed,(Date.now()-t0)/1000));
+  const a=total?Math.round((total-errs)/total*100):0,w=Math.round((st.filter(Boolean).length/5)/(el/60));
+  $("rs").textContent="\u23f1";$("rt").textContent="Test complete!";$("rd").textContent=w+" WPM \u00b7 "+a+"% accuracy";
+  $("wpm").textContent=w;$("next").style.display="none";$("res").style.display="block";render();
+}
+function finish(){
+  done=true;if(LESSONS[cur].timed)return finishTimed();const a=Math.round((total-errs)/total*100),w=wpm(),les=LESSONS[cur],last=ti>=les.tasks.length-1;
+  $("wpm").textContent=w;$("rd").textContent=w+" WPM \u00b7 "+a+"% accuracy";
+  if(a<80){$("rs").textContent="\u2606\u2606\u2606";$("rt").textContent="Try this task again \u2014 aim for 80%+ accuracy";$("next").style.display="none"}
+  else{
+    LT+=total;LE+=errs;
+    if(!last){$("rs").textContent="\u2713";$("rt").textContent="Task complete!";$("next").textContent="Next task \u2192";$("next").style.display="";ti++;renderDots();ti--}
+    else{
+      const la=Math.round((LT-LE)/LT*100),s=la>=95?3:la>=90?2:la>=80?1:0;
+      if(s>(prog.stars[cur]||0)){prog.stars[cur]=s;save()}
+      $("rs").textContent="\u2605".repeat(s)+"\u2606".repeat(3-s);$("rt").textContent="Lesson complete! "+la+"% overall";
+      $("next").textContent="Next lesson \u2192";$("next").style.display=(s&&cur<LESSONS.length-1)?"":"none";confetti();
+    }
+  }
+  $("res").style.display="block";renderList();render();
+}
+window.addEventListener("keydown",e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey||done||e.target.tagName==="INPUT")return;
+  if(e.code==="Backspace"){e.preventDefault();if(idx>0){idx--;st.pop();render()}return}
+  let ch;
+  if(e.code==="Space")ch=" ";else{const m=L[e.code];if(!m)return;ch=e.shiftKey?m[1]:m[0]}
+  if(!ch)return;e.preventDefault();
+  if(!t0)t0=Date.now();
+  const ok=ch===text[idx];total++;if(!ok)errs++;st[idx]=ok;idx++;
+  const ke=document.querySelector('.k[data-c="'+e.code+'"]');if(ke){ke.classList.remove("hit","bad");void ke.offsetWidth;ke.classList.add(ok?"hit":"bad")}
+  $("wpm").textContent=wpm();
+  if(idx>=[...text].length)finish();else render();
+});
+setInterval(()=>{if(t0&&!done)$("wpm").textContent=wpm()},1000);
+setInterval(()=>{const l=LESSONS[cur];if(l&&l.timed&&t0&&!done){const r=Math.max(0,Math.ceil(l.timed-(Date.now()-t0)/1000));const e=$("tleft");if(e)e.textContent="\u23f1 "+r+"s left";if(r<=0)finish()}},250);
+$("retry").onclick=()=>start(cur,ti);
+$("next").onclick=()=>{if(ti<LESSONS[cur].tasks.length-1)start(cur,ti+1);else start(cur+1)};
+$("theme").onclick=()=>{const d=document.documentElement;const dark=d.dataset.theme?d.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;d.dataset.theme=dark?"light":"dark"};
+const NUMC="Backquote Digit1 Digit2 Digit3 Digit4 Digit5 Digit6 Digit7 Digit8 Digit9 Digit0 Minus Equal".split(" ");
+const ASC={Backquote:"`",Minus:"-",Equal:"=",BracketLeft:"[",BracketRight:"]",Backslash:"\\",Semicolon:";",Quote:"'",Comma:",",Period:".",Slash:"/"};
+const kLabel=c=>c.startsWith("Key")?c[3]:c.startsWith("Digit")?c[5]:(ASC[c]||"");
+const FNAME={L5:"left pinky",L4:"left ring finger",L3:"left middle finger",L2:"left index finger",R2:"right index finger",R3:"right middle finger",R4:"right ring finger",R5:"right pinky",T:"thumb"};
+const FCOL={L5:"#ef4444",L4:"#f59e0b",L3:"#10b981",L2:"#3b82f6",R2:"#3b82f6",R3:"#10b981",R4:"#f59e0b",R5:"#ef4444",T:"#64748b"};
+const FG={};
+[["L5","Backquote Digit1 KeyQ KeyA KeyZ"],["L4","Digit2 KeyW KeyS KeyX"],["L3","Digit3 KeyE KeyD KeyC"],["L2","Digit4 Digit5 KeyR KeyT KeyF KeyG KeyV KeyB"],["R2","Digit6 Digit7 KeyY KeyU KeyH KeyJ KeyN KeyM"],["R3","Digit8 KeyI KeyK Comma"],["R4","Digit9 KeyO KeyL Period"],["R5","Digit0 Minus Equal BracketLeft BracketRight Backslash KeyP Semicolon Quote Slash"],["T","Space"]].forEach(([f,s])=>s.split(" ").forEach(c=>FG[c]=f));
+function buildKb(){
+  const kb=$("kb");kb.innerHTML="";
+  const rows=[
+    [...NUMC.map(c=>({c})),{t:"⌫",w:97}],
+    [{t:"Tab",w:72},...ROWS[0].map(c=>({c})),{c:"Backslash",w:71}],
+    [{t:"Caps",w:90},...ROWS[1].map(c=>({c})),{t:"Enter",w:104}],
+    [{t:"Shift",w:122,s:"L"},...ROWS[2].map(c=>({c})),{t:"Shift",w:123,s:"R"}],
+    [{c:"Space",t:"Space",w:300}]];
+  rows.forEach(r=>{const d=document.createElement("div");d.className="row";
+    r.forEach(o=>{const k=document.createElement("div");k.className="k";if(o.w)k.style.width=o.w+"px";
+      if(o.s)k.dataset.s=o.s;
+      if(o.c){k.dataset.c=o.c;const f=FG[o.c];if(f)k.style.borderBottom="4px solid "+FCOL[f];
+        const m=L[o.c];
+        if(m)k.innerHTML='<span class="q">'+kLabel(o.c)+'</span>'+(m[0]||"&nbsp;")+"<i>"+(m[1]||"")+"</i>";
+        else{k.textContent=o.t||kLabel(o.c);if(o.t)k.classList.add("wide")}}
+      else{k.textContent=o.t;k.classList.add("wide")}
+      d.appendChild(k)});kb.appendChild(d)});
+}
+function hilite(){
+  document.querySelectorAll(".k").forEach(k=>k.classList.remove("t"));
+  const need=done?null:rev[text[idx]];
+  let act=null,sh=null;
+  if(need){const k=document.querySelector('.k[data-c="'+need.code+'"]');if(k)k.classList.add("t");
+    act=FG[need.code];
+    if(need.shift){sh=act&&act[0]==="L"?"R":"L";const s=document.querySelector('.k[data-s="'+sh+'"]');if(s)s.classList.add("t")}}
+  $("fhint").textContent=need?"Use your "+FNAME[act]+(need.shift?" and hold Shift with your "+(sh==="R"?"right":"left")+" pinky":""):"";
+  drawHands(need&&need.code,act,sh);
+}
+function drawHands(code,act,sh){
+  const w=$("kbwrap"),svg=$("hands"),wr=w.getBoundingClientRect(),W=Math.round(wr.width),H=Math.round(wr.height);
+  svg.setAttribute("viewBox","0 0 "+W+" "+H);svg.setAttribute("width",W);svg.setAttribute("height",H);
+  const C=e=>{if(!e)return null;const r=e.getBoundingClientRect();return{x:r.left-wr.left+r.width/2,y:r.top-wr.top+r.height/2}};
+  const P=c=>C(document.querySelector('.k[data-c="'+c+'"]'));
+  const home={L5:"KeyA",L4:"KeyS",L3:"KeyD",L2:"KeyF",R2:"KeyJ",R3:"KeyK",R4:"KeyL",R5:"Semicolon"};
+  const sp=P("Space");if(!sp||!P("KeyA"))return;
+  const rest={};for(const f in home)rest[f]=P(home[f]);
+  const lc=(rest.L5.x+rest.L2.x)/2,rc=(rest.R2.x+rest.R5.x)/2;
+  const fs=[];
+  for(const f in rest){const c=f[0]==="L"?lc:rc;fs.push({f,col:f,ax:rest[f].x+(c-rest[f].x)*.3,tip:rest[f]})}
+  fs.push({f:"T",col:"T",ax:sp.x+60,tip:{x:sp.x+50,y:sp.y}});
+  fs.push({f:"TL",col:"T",ax:sp.x-60,tip:{x:sp.x-50,y:sp.y}});
+  const tgt=code?P(code):null,sTip=sh?C(document.querySelector('.k[data-s="'+sh+'"]')):null;
+  const onf=o=>(o.f===act)||(sh&&o.f===sh+"5");
+  let s='<ellipse cx="'+lc+'" cy="'+(H-10)+'" rx="100" ry="45" fill="currentColor" opacity=".08"/><ellipse cx="'+rc+'" cy="'+(H-10)+'" rx="100" ry="45" fill="currentColor" opacity=".08"/>';
+  const ln=(o,tip,on)=>'<line x1="'+o.ax+'" y1="'+(H+10)+'" x2="'+tip.x+'" y2="'+tip.y+'" stroke="'+FCOL[o.col]+'" stroke-width="30" stroke-linecap="round" opacity="'+(on?.85:.3)+'"/>'+(on?'<circle cx="'+tip.x+'" cy="'+tip.y+'" r="22" fill="none" stroke="'+FCOL[o.col]+'" stroke-width="3"/>':'');
+  fs.filter(o=>!onf(o)).forEach(o=>s+=ln(o,o.tip,false));
+  fs.filter(onf).forEach(o=>{const t=(sh&&o.f===sh+"5"&&o.f!==act)?sTip:(o.f==="T"?o.tip:(tgt||o.tip));s+=ln(o,t||o.tip,true)});
+  svg.innerHTML=s;
+}
+function confetti(){const c=$("cf"),x=c.getContext("2d");c.width=innerWidth;c.height=innerHeight;
+  const ps=Array.from({length:120},()=>({x:innerWidth/2,y:innerHeight/3,vx:(Math.random()-.5)*14,vy:Math.random()*-12-3,s:4+Math.random()*6,c:"hsl("+Math.random()*360+",85%,55%)",r:Math.random()*6}));
+  let f=0;(function a(){x.clearRect(0,0,c.width,c.height);ps.forEach(p=>{p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.r+=.2;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);x.restore()});if(++f<110)requestAnimationFrame(a);else x.clearRect(0,0,c.width,c.height)})()}
+(function(){const g="അആഇഈഉഎകഖഗചജടതനപമയരലവസഹ".split("");for(let i=0;i<16;i++){const s=document.createElement("span");s.className="fl";s.textContent=g[i%g.length];s.style.cssText="left:"+Math.random()*96+"%;font-size:"+(24+Math.random()*40)+"px;animation-duration:"+(14+Math.random()*16)+"s;animation-delay:-"+Math.random()*20+"s";document.body.appendChild(s)}})();
+function setUser(){prog={stars:[]};try{prog=JSON.parse(localStorage.getItem(pk()))||prog}catch(e){}renderList()}
+buildKb();start(0);setUser(null);
+</script>
+</body>
+</html>

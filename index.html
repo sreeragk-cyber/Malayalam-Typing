@@ -1,237 +1,191 @@
 <!DOCTYPE html>
-<html lang="ml">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Malayalam typing class </title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;600&display=swap" rel="stylesheet">
+<title>Malayalam Typing Tutor – Learn InScript Typing Online Free</title>
+<meta name="description" content="Learn to type Malayalam with free step-by-step InScript lessons, an on-screen keyboard, finger guidance and live speed and accuracy tracking.">
+<meta property="og:title" content="Malayalam Typing Tutor – Learn InScript Typing Online Free">
+<meta property="og:description" content="Free Malayalam typing lessons with finger guidance, live WPM and progress tracking.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Malayalam:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
---bg:#f6f7fb;--card:#fff;--text:#1d2433;--muted:#667085;--line:#dfe3ec;--accent:#2563eb;--ok:#15803d;--bad:#dc2626;--okbg:#dcfce7;--badbg:#fee2e2;--key:#eef1f7;--tgt:#fde68a}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#12151c;--card:#1b202b;--text:#e8ecf4;--muted:#9aa4b8;--line:#2d3546;--accent:#60a5fa;--ok:#4ade80;--bad:#f87171;--okbg:#14351f;--badbg:#431a1a;--key:#262d3b;--tgt:#92400e}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#12151c;--card:#1b202b;--text:#e8ecf4;--muted:#9aa4b8;--line:#2d3546;--accent:#60a5fa;--ok:#4ade80;--bad:#f87171;--okbg:#14351f;--badbg:#431a1a;--key:#262d3b;--tgt:#92400e}
+:root{--bg:#fafbff;--surface:#fff;--text:#0f172a;--muted:#5b6478;--line:#e4e8f2;--brand:#4f46e5;--brand2:#7c3aed;--accent:#f59e0b;--key:#f1f3fa;--glow:rgba(79,70,229,.14)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0b0e17;--surface:#141926;--text:#eef1f8;--muted:#9aa4bd;--line:#252c3f;--brand:#818cf8;--brand2:#a78bfa;--key:#1c2233;--glow:rgba(129,140,248,.18)}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0b0e17;--surface:#141926;--text:#eef1f8;--muted:#9aa4bd;--line:#252c3f;--brand:#818cf8;--brand2:#a78bfa;--key:#1c2233;--glow:rgba(129,140,248,.18)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans Malayalam",system-ui,sans-serif}
-header{padding:14px 20px;border-bottom:1px solid var(--line);background:var(--card);display:flex;justify-content:space-between;align-items:center;gap:10px}
-h1{font-size:19px;margin:0}
-header small{color:var(--muted);font-size:12px}
-.wrap{display:grid;grid-template-columns:250px 1fr;gap:16px;padding:16px;max-width:1100px;margin:auto}
-@media (max-width:760px){.wrap{grid-template-columns:1fr}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
-#list{display:flex;flex-direction:column;gap:6px}
-.les{display:flex;justify-content:space-between;align-items:center;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:8px;padding:9px 11px;font:inherit;font-size:14px;cursor:pointer}
-.les.on{border-color:var(--accent);outline:2px solid var(--accent)}
-.les:disabled{opacity:.45;cursor:not-allowed}
-.stars{color:#f59e0b;font-size:13px;white-space:nowrap}
-.stats{display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap}
-.stat{flex:1;min-width:90px;background:var(--bg);border-radius:8px;padding:8px 10px}
-.stat b{display:block;font-size:20px}
-.stat span{font-size:12px;color:var(--muted)}
-#text{font-size:30px;line-height:2;white-space:pre-wrap;word-break:break-word;padding:14px;border:1px solid var(--line);border-radius:10px;min-height:120px}
-.c{color:var(--ok);background:var(--okbg)}
-.w{color:var(--bad);background:var(--badbg)}
-.caret{display:inline-block;width:0;border-left:3px solid var(--accent);height:1.2em;vertical-align:middle;animation:b 1s steps(1) infinite}
-@keyframes b{50%{opacity:0}}
-.hint{color:var(--muted);font-size:13px;margin:10px 0}
-#kbbox{margin-top:8px;overflow-x:auto;text-align:center}
-#kbwrap{position:relative;display:inline-block;width:760px;padding-bottom:100px;text-align:left}
-#kb{display:flex;flex-direction:column;gap:5px;align-items:center}
-#hands{position:absolute;left:0;top:0;pointer-events:none;color:var(--text)}
-.row{display:flex;gap:5px}
-.k{width:46px;height:46px;border-radius:7px;background:var(--key);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:17px;line-height:1.1;flex:none}
-.k i{font-style:normal;font-size:11px;color:var(--muted)}
-.k.t{background:var(--tgt);border-color:var(--accent)}
-.k.wide{font-size:12px;color:var(--muted)}
-.k{position:relative}
-.k .q{position:absolute;top:2px;left:5px;font-size:10px;color:var(--muted);font-family:system-ui,sans-serif}
-.k.space{width:260px}
-button.p{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:9px 16px;font:inherit;cursor:pointer}
-button.g{background:transparent;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:9px 16px;font:inherit;cursor:pointer}
-#res{display:none;margin-top:12px;text-align:center}
-#res h2{margin:4px 0}
-.big{font-size:34px;color:#f59e0b}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,"Noto Sans Malayalam",system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.ml{font-family:"Noto Sans Malayalam",Inter,sans-serif}
+.wrap{max-width:1120px;margin:auto;padding:0 22px}
+/* nav */
+nav{position:sticky;top:0;z-index:30;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.01em}
+.logo i{font-style:normal;width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;display:grid;place-items:center;font-family:"Noto Sans Malayalam";font-size:18px}
+.links{display:flex;gap:26px;align-items:center;font-size:14.5px;color:var(--muted)}
+.links a:hover{color:var(--text)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:12px;font-weight:600;font-size:15px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px var(--glow)}
+.btn.pri{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;border:0;box-shadow:0 8px 24px var(--glow)}
+.btn.sm{padding:8px 16px;font-size:14px}
+@media(max-width:760px){.links a.h{display:none}}
+/* hero */
+.hero{position:relative;padding:72px 0 56px}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;z-index:-1;animation:drift 18s ease-in-out infinite alternate}
+.b1{width:420px;height:420px;background:var(--brand);top:-120px;left:-100px;opacity:.22}
+.b2{width:360px;height:360px;background:var(--accent);top:80px;right:-80px;opacity:.18;animation-delay:-6s}
+@keyframes drift{to{transform:translate(50px,40px) scale(1.12)}}
+.grid2{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+@media(max-width:900px){.grid2{grid-template-columns:1fr}}
+.pill{display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:600;color:var(--brand);background:var(--glow);padding:6px 14px;border-radius:99px}
+h1{font-size:clamp(34px,5.2vw,58px);line-height:1.08;letter-spacing:-.03em;margin:18px 0 16px;font-weight:800}
+h1 em{font-style:normal;background:linear-gradient(120deg,var(--brand),var(--brand2),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:18px;color:var(--muted);max-width:520px;margin:0 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.trust{display:flex;gap:22px;margin-top:28px;color:var(--muted);font-size:13.5px;flex-wrap:wrap}
+.trust span::before{content:"✓ ";color:var(--brand);font-weight:700}
+/* demo card */
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 30px 70px var(--glow);animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+.screen{border:1px solid var(--line);border-radius:14px;padding:16px 18px;min-height:96px;background:var(--bg)}
+.screen small{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+#out{font-size:34px;font-weight:600;min-height:52px;display:flex;align-items:center;font-family:"Noto Sans Malayalam"}
+.caret{display:inline-block;width:3px;height:1.1em;background:var(--brand);margin-left:3px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.kbd{display:flex;flex-direction:column;gap:6px;align-items:center;margin-top:16px}
+.kr{display:flex;gap:6px}
+.dk{width:34px;height:38px;border-radius:8px;background:var(--key);border:1px solid var(--line);display:grid;place-items:center;font-size:15px;font-family:"Noto Sans Malayalam";transition:all .12s}
+.dk.on{background:var(--brand);color:#fff;transform:translateY(3px) scale(.95);box-shadow:0 0 0 4px var(--glow)}
+.sh{margin-top:10px;font-size:12px;color:var(--muted);height:18px}
+.stats{display:flex;gap:10px;margin-top:12px}
+.stat{flex:1;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.stat b{font-size:20px;display:block}.stat span{font-size:11px;color:var(--muted)}
+/* sections */
+section{padding:84px 0}
+.eyebrow{color:var(--brand);font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+h2{font-size:clamp(28px,3.6vw,40px);letter-spacing:-.025em;line-height:1.15;margin:10px 0 14px}
+.sub{color:var(--muted);max-width:560px;font-size:17px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+@media(max-width:900px){.cards{grid-template-columns:1fr 1fr}}@media(max-width:600px){.cards{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px;transition:transform .25s,box-shadow .25s,border-color .25s}
+.card:hover{transform:translateY(-6px);box-shadow:0 20px 44px var(--glow);border-color:var(--brand)}
+.ic{width:46px;height:46px;border-radius:13px;background:var(--glow);display:grid;place-items:center;font-size:22px;margin-bottom:14px}
+.card h3{margin:0 0 6px;font-size:18px}.card p{margin:0;color:var(--muted);font-size:15px}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+@media(max-width:800px){.steps{grid-template-columns:1fr}}
+.step{position:relative;padding:26px;border-radius:18px;border:1px dashed var(--line)}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;font-weight:700;margin-bottom:14px}
+.step h3{margin:0 0 6px}.step p{margin:0;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.chip{padding:10px 16px;border-radius:99px;background:var(--surface);border:1px solid var(--line);font-size:14px;font-weight:500;transition:all .2s}
+.chip:hover{background:var(--brand);color:#fff;border-color:var(--brand);transform:translateY(-2px)}
+.band{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;border-radius:28px;padding:56px 28px;text-align:center;position:relative;overflow:hidden}
+.band h2{margin-top:0}.band p{opacity:.9;margin:0 auto 26px;max-width:480px}
+.band .btn{background:#fff;color:#312e81;border:0}
+.band::after{content:"അ ആ ക മ";position:absolute;right:-20px;bottom:-40px;font-size:140px;opacity:.08;font-family:"Noto Sans Malayalam";white-space:nowrap}
+footer{border-top:1px solid var(--line);padding:30px 0 calc(30px + env(safe-area-inset-bottom,0px));color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+.fl{position:absolute;color:var(--brand);opacity:.07;font-family:"Noto Sans Malayalam";pointer-events:none;animation:up linear infinite;z-index:-1}
+@keyframes up{from{transform:translateY(40px)}to{transform:translateY(-520px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<header>
-  <div><h1>മലയാളം ടൈപ്പിംഗ് </h1><small>Malayalam typing · InScript layout</small></div>
-  <button class="g" id="theme">☀/☾</button>
-</header>
-<div class="wrap">
-  <aside class="card"><div id="list"></div></aside>
-  <main class="card">
-    <div class="stats">
-      <div class="stat"><b id="wpm">0</b><span>WPM (approx.)</span></div>
-      <div class="stat"><b id="acc">100%</b><span>Accuracy</span></div>
-      <div class="stat"><b id="prog">0%</b><span>Progress</span></div>
-    </div>
-    <div id="title" style="font-weight:600;margin-bottom:4px"></div>
-    <div id="text"></div>
-    <div class="hint">Just start typing on a physical keyboard — no Malayalam keyboard setup needed. Hold <b>Shift</b> when the key shows a Shift letter. Backspace fixes mistakes.</div>
-    <div id="res" class="card">
-      <div class="big" id="rs"></div><h2 id="rt"></h2><p id="rd" class="hint"></p>
-      <button class="g" id="retry">Retry</button> <button class="p" id="next">Next lesson →</button>
-    </div>
-    <div id="fhint" class="hint" style="font-weight:600"></div>
-    <div id="kbbox"><div id="kbwrap"><div id="kb"></div><svg id="hands"></svg></div></div>
-  </main>
-</div>
+<nav><div class="wrap">
+  <a href="#" class="logo"><i>മ</i>Malayalam Typing</a>
+  <div class="links"><a class="h" href="#features">Features</a><a class="h" href="#how">How it works</a><a class="h" href="#lessons">Lessons</a><a class="h" href="race.html">Race game</a>
+  <a href="learn.html" class="btn pri sm">Start free</a></div>
+</div></nav>
+
+<header class="hero"><div class="blob b1"></div><div class="blob b2"></div><div id="fl"></div>
+<div class="wrap grid2">
+  <div>
+    <span class="pill">✨ Free · InScript layout · No download</span>
+    <h1>Learn to type <em class="ml">മലയാളം</em> faster, the right way.</h1>
+    <p class="lead">Step-by-step lessons with an on-screen keyboard, finger guidance and live speed tracking. Go from the home row to full sentences.</p>
+    <div class="cta"><a href="learn.html" class="btn pri">Start your first lesson →</a><a href="#how" class="btn">See how it works</a><a href="race.html" class="btn">🏎️ Try the race</a></div>
+    <div class="trust"><span>Free to use</span><span>No sign-up needed</span><span>Track your progress</span></div>
+  </div>
+  <div class="demo" aria-label="Typing demo">
+    <div class="screen"><small>Typing now</small><div id="out"><span id="txt"></span><span class="caret"></span></div></div>
+    <div class="kbd" id="dk"></div>
+    <div class="sh" id="shh"></div>
+    <div class="stats"><div class="stat"><b id="dw">0</b><span>WPM</span></div><div class="stat"><b>100%</b><span>Accuracy</span></div><div class="stat"><b>★★★</b><span>Stars</span></div></div>
+  </div>
+</div></header>
+
+<section id="features"><div class="wrap">
+  <div class="rv"><span class="eyebrow">Features</span><h2>Everything you need to learn Malayalam typing</h2><p class="sub">Built for beginners, students and anyone preparing for typing tests.</p></div>
+  <div class="cards">
+    <div class="card rv"><div class="ic">⌨️</div><h3>InScript keyboard</h3><p>Learn the standard layout. No special Malayalam keyboard needs to be installed.</p></div>
+    <div class="card rv"><div class="ic">🖐️</div><h3>Finger guidance</h3><p>Animated hands show exactly which finger presses each key, including Shift.</p></div>
+    <div class="card rv"><div class="ic">📈</div><h3>Live speed &amp; accuracy</h3><p>Watch your WPM and accuracy update as you type, and beat your best.</p></div>
+    <div class="card rv"><div class="ic">⭐</div><h3>Stars &amp; levels</h3><p>Earn up to three stars per lesson and unlock the next one as you improve.</p></div>
+    <div class="card rv"><div class="ic">💾</div><h3>Progress saved</h3><p>Your stars are saved automatically in your browser. No sign-up needed.</p></div>
+    <div class="card rv"><div class="ic">🌙</div><h3>Light &amp; dark mode</h3><p>A clean, distraction-free screen that is easy on the eyes at any hour.</p></div>
+  </div>
+</div></section>
+
+<section id="how" style="background:var(--surface);border-block:1px solid var(--line)"><div class="wrap">
+  <div class="rv"><span class="eyebrow">How it works</span><h2>Three simple steps</h2></div>
+  <div class="steps">
+    <div class="step rv"><h3>Pick a lesson</h3><p>Start with the home row and move up through vowels, conjuncts and words.</p></div>
+    <div class="step rv"><h3>Type with guidance</h3><p>Follow the highlighted key and the animated finger. Backspace fixes mistakes.</p></div>
+    <div class="step rv"><h3>Earn stars</h3><p>Reach 80%+ accuracy to unlock the next lesson and track your growth.</p></div>
+  </div>
+</div></section>
+
+<section id="lessons"><div class="wrap">
+  <div class="rv"><span class="eyebrow">Curriculum</span><h2>13 lessons and a timed typing test</h2></div>
+  <div class="chips rv">
+    <a class="chip" href="learn.html">1 · Home row ക ര</a><a class="chip" href="learn.html">2 · Home row പ ത</a><a class="chip" href="learn.html">3 · Home row ച ട</a><a class="chip" href="learn.html">4 · Signs ി ു</a><a class="chip" href="learn.html">5 · Signs േ ോ ്</a><a class="chip" href="learn.html">6 · Top row</a><a class="chip" href="learn.html">7 · Vowel signs</a><a class="chip" href="learn.html">8 · Bottom row</a><a class="chip" href="learn.html">9 · Shift vowels</a><a class="chip" href="learn.html">10 · Shift consonants</a><a class="chip" href="learn.html">11 · Conjuncts</a><a class="chip" href="learn.html">12 · Sentences</a><a class="chip" href="learn.html">13 · Paragraphs</a><a class="chip" href="learn.html">14 · Typing test</a>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap"><div class="band rv">
+  <h2>Ready to start typing in Malayalam?</h2><p>It takes a minute to begin. No payment, no download.</p>
+  <a href="learn.html" class="btn">Start learning free →</a>
+</div></div></section>
+
+<footer><div class="wrap"><span>© 2026 Malayalam Typing Tutor</span><span><a href="#">Privacy Policy</a> · <a href="#">Contact</a></span></div></footer>
+
 <script>
-// InScript Malayalam layout: physical key code -> [normal, shift]
-const L={KeyQ:["ൗ","ഔ"],KeyW:["ൈ","ഐ"],KeyE:["ാ","ആ"],KeyR:["ീ","ഈ"],KeyT:["ൂ","ഊ"],KeyY:["ബ","ഭ"],KeyU:["ഹ","ങ"],KeyI:["ഗ","ഘ"],KeyO:["ദ","ധ"],KeyP:["ജ","ഝ"],BracketLeft:["ഡ","ഢ"],BracketRight:["","ഞ"],
-KeyA:["ോ","ഓ"],KeyS:["േ","ഏ"],KeyD:["്","അ"],KeyF:["ി","ഇ"],KeyG:["ു","ഉ"],KeyH:["പ","ഫ"],KeyJ:["ര","റ"],KeyK:["ക","ഖ"],KeyL:["ത","ഥ"],Semicolon:["ച","ഛ"],Quote:["ട","ഠ"],
-KeyZ:["െ","എ"],KeyX:["ം","ഃ"],KeyC:["മ","ണ"],KeyV:["ന","ഩ"],KeyB:["വ","ഴ"],KeyN:["ല","ള"],KeyM:["സ","ശ"],Comma:[",","ഷ"],Period:[".",""],Slash:["യ","?"]};
-const ROWS=[["KeyQ","KeyW","KeyE","KeyR","KeyT","KeyY","KeyU","KeyI","KeyO","KeyP","BracketLeft","BracketRight"],["KeyA","KeyS","KeyD","KeyF","KeyG","KeyH","KeyJ","KeyK","KeyL","Semicolon","Quote"],["KeyZ","KeyX","KeyC","KeyV","KeyB","KeyN","KeyM","Comma","Period","Slash"]];
-const rev={" ":{code:"Space",shift:false}};
-for(const [code,[n,s]] of Object.entries(L)){if(n&&!rev[n])rev[n]={code,shift:false};if(s&&!rev[s])rev[s]={code,shift:true};}
-
-const LESSONS=[
-["1 · Home row (consonants)","കര പത ചട കത രപ ടച കപ തര ചക പട കര തച"],
-["2 · Vowel signs (home row)","കി കു കേ കോ രി രു രേ രോ തി തു തേ തോ പി പു പേ പോ"],
-["3 · Top row letters","ബ ഹ ഗ ദ ജ ഡ ബഗ ദജ ഹഡ ഗദ ജഹ ഡബ"],
-["4 · Top row vowel signs","കാ കീ കൂ കൈ ബാ ഗീ ദൂ ജൈ ഹാ ഡീ ഗാ ദീ"],
-["5 · Bottom row","മ ന വ ല സ യ മന വല സയ നമ ലവ യസ"],
-["6 · ം and െ","മരം ഗാനം ജലം കെ തെ വെ നെ സെ പെ"],
-["7 · Shift: vowels","അ ആ ഇ ഈ ഉ ഊ എ ഏ ഐ ഓ ഔ അആ ഇഈ ഉഊ"],
-["8 · Shift: consonants","ഖ ഥ ഫ ഛ ഠ ഭ ഘ ധ ഝ ഢ ണ ള ഴ റ ശ ഷ ങ ഞ"],
-["9 · Conjuncts (്)","അമ്മ കല്ല പക്ക തത്ത ചക്രം സത്യം"],
-["10 · Words","മലയാളം കേരളം വീട് പഴം ചായ നദി ദിവസം പഠനം"],
-["11 · Sentence","നമസ്കാരം ഇത് എന്റെ വീട് ആണ്"]
-];
-LESSONS.forEach(l=>l[1]=[...l[1]].filter(c=>rev[c]).join(""));
-
-let prog={stars:[]};try{prog=JSON.parse(localStorage.getItem("mlprog"))||prog}catch(e){}
-const save=()=>{try{localStorage.setItem("mlprog",JSON.stringify(prog))}catch(e){}};
-const $=id=>document.getElementById(id);
-let cur=0,idx=0,st=[],total=0,errs=0,t0=0,done=false,text="";
-
-function buildKbOld(){
-  const kb=$("kb");kb.innerHTML="";
-  ROWS.forEach((r,i)=>{const d=document.createElement("div");d.className="row";
-    if(i==2){d.insertAdjacentHTML("beforeend",'<div class="k wide" data-s="1">Shift</div>')}
-    r.forEach(c=>{const k=document.createElement("div");k.className="k";k.dataset.c=c;
-      k.innerHTML=(L[c][0]||"&nbsp;")+"<i>"+(L[c][1]||"")+"</i>";d.appendChild(k)});
-    if(i==2){d.insertAdjacentHTML("beforeend",'<div class="k wide" data-s="1">Shift</div>')}
-    kb.appendChild(d)});
-  kb.insertAdjacentHTML("beforeend",'<div class="row"><div class="k space" data-c="Space">Space</div></div>');
+// scroll reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll(".rv").forEach((el,i)=>{el.style.transitionDelay=(i%3)*90+"ms";io.observe(el)});
+// floating letters
+const fl=document.getElementById("fl"),gl="അആഇഉകമനലവയരതപ".split("");
+for(let i=0;i<10;i++){const s=document.createElement("span");s.className="fl";s.textContent=gl[i%gl.length];
+  s.style.cssText="left:"+(Math.random()*96)+"%;top:"+(200+Math.random()*400)+"px;font-size:"+(36+Math.random()*50)+"px;animation-duration:"+(16+Math.random()*14)+"s;animation-delay:-"+(Math.random()*16)+"s";fl.appendChild(s)}
+// demo keyboard
+const rows=[[["q","ൗ"],["w","ൈ"],["e","ാ"],["r","ീ"],["t","ൂ"],["y","ബ"],["u","ഹ"],["i","ഗ"],["o","ദ"],["p","ജ"]],
+[["a","ോ"],["s","േ"],["d","്"],["f","ി"],["g","ു"],["h","പ"],["j","ര"],["k","ക"],["l","ത"],[";","ച"],["'","ട"]],
+[["z","െ"],["x","ം"],["c","മ"],["v","ന"],["b","വ"],["n","ല"],["m","സ"],[",",","],[".","."],["/","യ"]]];
+const dk=document.getElementById("dk"),keys={};
+rows.forEach(r=>{const d=document.createElement("div");d.className="kr";r.forEach(([k,l])=>{const e=document.createElement("div");e.className="dk";e.textContent=l;keys[k]=e;d.appendChild(e)});dk.appendChild(d)});
+// [key, shift, character]
+const words=[
+ [["c",0,"മ"],["n",0,"ല"],["/",0,"യ"],["e",0,"ാ"],["n",1,"ള"],["x",0,"ം"]],
+ [["k",0,"ക"],["s",0,"േ"],["j",0,"ര"],["n",1,"ള"],["x",0,"ം"]],
+ [["b",0,"വ"],["r",0,"ീ"],["'",0,"ട"],["d",0,"്"]]];
+const txt=document.getElementById("txt"),shh=document.getElementById("shh"),dw=document.getElementById("dw");
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function demo(){
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches){txt.textContent="മലയാളം";dw.textContent="42";return}
+  let w=0;
+  for(;;){for(const word of words){txt.textContent="";
+    for(const [k,sh,ch] of word){const e=keys[k];shh.textContent=sh?"Hold Shift + key":"";
+      e.classList.add("on");await wait(380);txt.textContent+=ch;e.classList.remove("on");await wait(160);
+      dw.textContent=Math.min(48,22+(++w%27))}
+    shh.textContent="";await wait(1400)}}
 }
-function hiliteOld(){
-  const need=rev[text[idx]];
-  document.querySelectorAll(".k").forEach(k=>k.classList.remove("t"));
-  if(!need||done)return;
-  const k=document.querySelector('.k[data-c="'+need.code+'"]');if(k)k.classList.add("t");
-  if(need.shift)document.querySelectorAll('.k[data-s]').forEach(k=>k.classList.add("t"));
-}
-function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
-function render(){
-  const cs=[...text];let h="",run="",cls=null;
-  const flush=()=>{if(run)h+=cls?'<span class="'+cls+'">'+esc(run)+"</span>":esc(run);run=""};
-  cs.forEach((ch,i)=>{
-    if(i==idx&&!done){flush();h+='<span class="caret"></span>';cls=null}
-    const c=i<idx?(st[i]?"c":"w"):null;
-    if(c!==cls){flush();cls=c}
-    run+=ch});
-  flush();$("text").innerHTML=h;
-  $("prog").textContent=Math.round(idx/cs.length*100)+"%";
-  $("acc").textContent=(total?Math.round((total-errs)/total*100):100)+"%";
-  hilite();
-}
-function wpm(){if(!t0)return 0;const m=(Date.now()-t0)/60000;return m>0?Math.round((st.filter(Boolean).length/5)/m):0}
-function renderList(){
-  const el=$("list");el.innerHTML="";
-  LESSONS.forEach((l,i)=>{const b=document.createElement("button");
-    const open=i==0||(prog.stars[i-1]||0)>0;
-    b.className="les"+(i==cur?" on":"");b.disabled=!open;
-    b.innerHTML="<span>"+l[0]+"</span><span class='stars'>"+(open?"★".repeat(prog.stars[i]||0)||"":"🔒")+"</span>";
-    b.onclick=()=>start(i);el.appendChild(b)});
-}
-function start(i){
-  cur=i;text=LESSONS[i][1];idx=0;st=[];total=0;errs=0;t0=0;done=false;
-  $("title").textContent=LESSONS[i][0];$("res").style.display="none";$("wpm").textContent="0";
-  renderList();render();
-}
-function finish(){
-  done=true;const a=Math.round((total-errs)/total*100),w=wpm();
-  const s=a>=95?3:a>=90?2:a>=80?1:0;
-  if(s>(prog.stars[cur]||0)){prog.stars[cur]=s;save()}
-  $("rs").textContent=s?"★".repeat(s)+"☆".repeat(3-s):"☆☆☆";
-  $("rt").textContent=s?"Well done!":"Try again — aim for 80%+ accuracy";
-  $("rd").textContent=w+" WPM · "+a+"% accuracy";
-  $("next").style.display=(s&&cur<LESSONS.length-1)?"":"none";
-  $("res").style.display="block";$("wpm").textContent=w;renderList();render();
-}
-window.addEventListener("keydown",e=>{
-  if(e.ctrlKey||e.metaKey||e.altKey||done)return;
-  if(e.code==="Backspace"){e.preventDefault();if(idx>0){idx--;st.pop();render()}return}
-  let ch;
-  if(e.code==="Space")ch=" ";else{const m=L[e.code];if(!m)return;ch=e.shiftKey?m[1]:m[0]}
-  if(!ch)return;e.preventDefault();
-  if(!t0)t0=Date.now();
-  const ok=ch===text[idx];total++;if(!ok)errs++;st[idx]=ok;idx++;
-  $("wpm").textContent=wpm();
-  if(idx>=[...text].length)finish();else render();
-});
-setInterval(()=>{if(t0&&!done)$("wpm").textContent=wpm()},1000);
-$("retry").onclick=()=>start(cur);
-$("next").onclick=()=>start(cur+1);
-$("theme").onclick=()=>{const d=document.documentElement;const dark=d.dataset.theme?d.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;d.dataset.theme=dark?"light":"dark"};
-const NUMC="Backquote Digit1 Digit2 Digit3 Digit4 Digit5 Digit6 Digit7 Digit8 Digit9 Digit0 Minus Equal".split(" ");
-const ASC={Backquote:"`",Minus:"-",Equal:"=",BracketLeft:"[",BracketRight:"]",Backslash:"\\",Semicolon:";",Quote:"'",Comma:",",Period:".",Slash:"/"};
-const kLabel=c=>c.startsWith("Key")?c[3]:c.startsWith("Digit")?c[5]:(ASC[c]||"");
-const FNAME={L5:"left pinky",L4:"left ring finger",L3:"left middle finger",L2:"left index finger",R2:"right index finger",R3:"right middle finger",R4:"right ring finger",R5:"right pinky",T:"thumb"};
-const FCOL={L5:"#ef4444",L4:"#f59e0b",L3:"#10b981",L2:"#3b82f6",R2:"#3b82f6",R3:"#10b981",R4:"#f59e0b",R5:"#ef4444",T:"#64748b"};
-const FG={};
-[["L5","Backquote Digit1 KeyQ KeyA KeyZ"],["L4","Digit2 KeyW KeyS KeyX"],["L3","Digit3 KeyE KeyD KeyC"],["L2","Digit4 Digit5 KeyR KeyT KeyF KeyG KeyV KeyB"],["R2","Digit6 Digit7 KeyY KeyU KeyH KeyJ KeyN KeyM"],["R3","Digit8 KeyI KeyK Comma"],["R4","Digit9 KeyO KeyL Period"],["R5","Digit0 Minus Equal BracketLeft BracketRight Backslash KeyP Semicolon Quote Slash"],["T","Space"]].forEach(([f,s])=>s.split(" ").forEach(c=>FG[c]=f));
-function buildKb(){
-  const kb=$("kb");kb.innerHTML="";
-  const rows=[
-    [...NUMC.map(c=>({c})),{t:"⌫",w:97}],
-    [{t:"Tab",w:72},...ROWS[0].map(c=>({c})),{c:"Backslash",w:71}],
-    [{t:"Caps",w:90},...ROWS[1].map(c=>({c})),{t:"Enter",w:104}],
-    [{t:"Shift",w:122,s:"L"},...ROWS[2].map(c=>({c})),{t:"Shift",w:123,s:"R"}],
-    [{c:"Space",t:"Space",w:300}]];
-  rows.forEach(r=>{const d=document.createElement("div");d.className="row";
-    r.forEach(o=>{const k=document.createElement("div");k.className="k";if(o.w)k.style.width=o.w+"px";
-      if(o.s)k.dataset.s=o.s;
-      if(o.c){k.dataset.c=o.c;const f=FG[o.c];if(f)k.style.borderBottom="4px solid "+FCOL[f];
-        const m=L[o.c];
-        if(m)k.innerHTML='<span class="q">'+kLabel(o.c)+'</span>'+(m[0]||"&nbsp;")+"<i>"+(m[1]||"")+"</i>";
-        else{k.textContent=o.t||kLabel(o.c);if(o.t)k.classList.add("wide")}}
-      else{k.textContent=o.t;k.classList.add("wide")}
-      d.appendChild(k)});kb.appendChild(d)});
-}
-function hilite(){
-  document.querySelectorAll(".k").forEach(k=>k.classList.remove("t"));
-  const need=done?null:rev[text[idx]];
-  let act=null,sh=null;
-  if(need){const k=document.querySelector('.k[data-c="'+need.code+'"]');if(k)k.classList.add("t");
-    act=FG[need.code];
-    if(need.shift){sh=act&&act[0]==="L"?"R":"L";const s=document.querySelector('.k[data-s="'+sh+'"]');if(s)s.classList.add("t")}}
-  $("fhint").textContent=need?"Use your "+FNAME[act]+(need.shift?" and hold Shift with your "+(sh==="R"?"right":"left")+" pinky":""):"";
-  drawHands(need&&need.code,act,sh);
-}
-function drawHands(code,act,sh){
-  const w=$("kbwrap"),svg=$("hands"),wr=w.getBoundingClientRect(),W=Math.round(wr.width),H=Math.round(wr.height);
-  svg.setAttribute("viewBox","0 0 "+W+" "+H);svg.setAttribute("width",W);svg.setAttribute("height",H);
-  const C=e=>{if(!e)return null;const r=e.getBoundingClientRect();return{x:r.left-wr.left+r.width/2,y:r.top-wr.top+r.height/2}};
-  const P=c=>C(document.querySelector('.k[data-c="'+c+'"]'));
-  const home={L5:"KeyA",L4:"KeyS",L3:"KeyD",L2:"KeyF",R2:"KeyJ",R3:"KeyK",R4:"KeyL",R5:"Semicolon"};
-  const sp=P("Space");if(!sp||!P("KeyA"))return;
-  const rest={};for(const f in home)rest[f]=P(home[f]);
-  const lc=(rest.L5.x+rest.L2.x)/2,rc=(rest.R2.x+rest.R5.x)/2;
-  const fs=[];
-  for(const f in rest){const c=f[0]==="L"?lc:rc;fs.push({f,col:f,ax:rest[f].x+(c-rest[f].x)*.3,tip:rest[f]})}
-  fs.push({f:"T",col:"T",ax:sp.x+60,tip:{x:sp.x+50,y:sp.y}});
-  fs.push({f:"TL",col:"T",ax:sp.x-60,tip:{x:sp.x-50,y:sp.y}});
-  const tgt=code?P(code):null,sTip=sh?C(document.querySelector('.k[data-s="'+sh+'"]')):null;
-  const onf=o=>(o.f===act)||(sh&&o.f===sh+"5");
-  let s='<ellipse cx="'+lc+'" cy="'+(H-10)+'" rx="100" ry="45" fill="currentColor" opacity=".08"/><ellipse cx="'+rc+'" cy="'+(H-10)+'" rx="100" ry="45" fill="currentColor" opacity=".08"/>';
-  const ln=(o,tip,on)=>'<line x1="'+o.ax+'" y1="'+(H+10)+'" x2="'+tip.x+'" y2="'+tip.y+'" stroke="'+FCOL[o.col]+'" stroke-width="30" stroke-linecap="round" opacity="'+(on?.85:.3)+'"/>'+(on?'<circle cx="'+tip.x+'" cy="'+tip.y+'" r="22" fill="none" stroke="'+FCOL[o.col]+'" stroke-width="3"/>':'');
-  fs.filter(o=>!onf(o)).forEach(o=>s+=ln(o,o.tip,false));
-  fs.filter(onf).forEach(o=>{const t=(sh&&o.f===sh+"5"&&o.f!==act)?sTip:(o.f==="T"?o.tip:(tgt||o.tip));s+=ln(o,t||o.tip,true)});
-  svg.innerHTML=s;
-}
-buildKb();start(0);
+demo();
 </script>
 </body>
 </html>
