@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Malayalam Typing Race Game – Type Fast, Drive Fast</title>
 <link rel="canonical" href="https://sreeragk-cyber.github.io/Malayalam-Typing/race.html">
-<meta name="description" content="Race against other cars by typing Malayalam words. The faster you type with the InScript layout, the faster your car goes.">
+<meta name="description" content="Play a free Malayalam typing race: type words with the InScript layout and your car speeds up as your WPM rises. Beat three rival cars and your best score.">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+Malayalam:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#fafbff;--surface:#fff;--text:#0f172a;--muted:#5b6478;--line:#e4e8f2;--brand:#4f46e5;--brand2:#7c3aed;--ok:#15803d;--okbg:#dcfce7;--glow:rgba(79,70,229,.16)}
@@ -33,7 +33,7 @@ button.p{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#ff
 </style>
 </head>
 <body>
-<header><b>🏎️ Malayalam Typing Race</b><nav><a href="index.html">Home</a><a href="learn.html">Lessons</a></nav></header>
+<header><b>🏎️ Malayalam Typing Race</b><nav><a href="index.html">Home</a><a href="learn.html">Lessons</a><a href="guide.html">Guide</a></nav></header>
 <main>
   <div class="bar">
     <div class="stat"><b id="wpm">0</b><span>WPM now</span></div>
@@ -49,6 +49,12 @@ button.p{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#ff
   <div id="res"><h2 id="rt"></h2><p id="rd"></p><button class="p" id="again">Race again</button> <button onclick="location.href='learn.html'">Back to lessons</button></div>
   <p class="note">Uses the InScript layout. Wrong keys slow your car, and you must type the correct letter to continue. New to the layout? Try the lessons first.</p>
 </main>
+<section style="max-width:1000px;margin:0 auto;padding:0 18px 24px;color:var(--muted);font-size:15px;line-height:1.7">
+<h2 style="color:var(--text);font-size:20px">How the Malayalam typing race works</h2>
+<p>Each correct key you press moves your car forward, so the faster and more accurately you type, the faster you drive. Wrong keys slow your car down. Race against three rivals on Easy, Medium or Hard and try to beat your best WPM.</p>
+<p>Not sure where the letters are? Practise first in the <a href="learn.html" style="color:var(--brand)">InScript typing lessons</a>, read the <a href="guide.html" style="color:var(--brand)">Malayalam typing guide</a>, or return to the <a href="index.html" style="color:var(--brand)">home page</a>.</p>
+</section>
+<footer style="border-top:1px solid var(--line);padding:22px 16px;text-align:center;color:var(--muted);font-size:14px"><a href="index.html" style="color:inherit;margin:0 10px">Home</a><a href="learn.html" style="color:inherit;margin:0 10px">Lessons</a><a href="race.html" style="color:inherit;margin:0 10px">Race game</a><a href="guide.html" style="color:inherit;margin:0 10px">Guide</a></footer>
 <script>
 // InScript map: physical key -> [normal, shift]
 const L={KeyQ:["ൗ","ഔ"],KeyW:["ൈ","ഐ"],KeyE:["ാ","ആ"],KeyR:["ീ","ഈ"],KeyT:["ൂ","ഊ"],KeyY:["ബ","ഭ"],KeyU:["ഹ","ങ"],KeyI:["ഗ","ഘ"],KeyO:["ദ","ധ"],KeyP:["ജ","ഝ"],BracketLeft:["ഡ","ഢ"],BracketRight:["","ഞ"],KeyA:["ോ","ഓ"],KeyS:["േ","ഏ"],KeyD:["്","അ"],KeyF:["ി","ഇ"],KeyG:["ു","ഉ"],KeyH:["പ","ഫ"],KeyJ:["ര","റ"],KeyK:["ക","ഖ"],KeyL:["ത","ഥ"],Semicolon:["ച","ഛ"],Quote:["ട","ഠ"],KeyZ:["െ","എ"],KeyX:["ം","ഃ"],KeyC:["മ","ണ"],KeyV:["ന","ഩ"],KeyB:["വ","ഴ"],KeyN:["ല","ള"],KeyM:["സ","ശ"],Comma:[",","ഷ"],Period:[".",""],Slash:["യ","?"]};
