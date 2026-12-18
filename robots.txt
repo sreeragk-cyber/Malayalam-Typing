@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sreeragk-cyber.github.io/Malayalam-Typing/sitemap.xml
